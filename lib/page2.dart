@@ -1,10 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-//class Page2 extends StatelessWidget {
- // const Page2({Key? key}) : super(key: key);
-//}
-
 class Page2 extends StatelessWidget {
   const Page2({super.key});
 
@@ -33,7 +29,7 @@ class _MyHomePageState extends State<MyHomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xFF7858FF),
+      backgroundColor: Color(0xff8D78FF),
       //FF7858FF
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(100),
@@ -83,7 +79,7 @@ class _MyHomePageState extends State<MyHomePage> {
             child: Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.only(topLeft: Radius.circular(40), topRight: Radius.circular(40)),
-                color: Color(0xFF7858FF),
+                color: Color(0xff8D78FF),
               ),
               child: Column(
                 children: [
