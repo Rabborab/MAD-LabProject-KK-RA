@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:mad_project_kk_ra/page2.dart';
 
 void main() {
-  runApp(const MyApp());
+  //runApp(const MyApp());
+  runApp(const Page2());
 }
 
 class MyApp extends StatelessWidget {
@@ -11,11 +13,8 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-      ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      title: 'page1',
+      home: const MyHomePage(title: 'page1'),
     );
   }
 }
@@ -114,9 +113,9 @@ class _MyHomePageState extends State<MyHomePage> {
                                     fillColor: Color(0xFF89D1FF),
                                     label: Text(
                                       "Username",
-                                      style: TextStyle(fontWeight: FontWeight.w700, color: Color(0xff002A86)),
+                                      style: TextStyle(fontWeight: FontWeight.w700, color: Color(0xff002A86),fontSize: 20,),
                                     ),
-                                    hintText: "Enter Your username",
+                                    hintText: "Enter your username",
                                     border: OutlineInputBorder(),
                                   ),
                                 ),
@@ -148,9 +147,9 @@ class _MyHomePageState extends State<MyHomePage> {
                                     fillColor: Color(0xFF89D1FF),
                                     label: Text(
                                       "Password",
-                                      style: TextStyle(fontWeight: FontWeight.w700, color: Color(0xff002A86)),
+                                      style: TextStyle(fontWeight: FontWeight.w700, color: Color(0xff002A86),fontSize: 20,),
                                     ),
-                                    hintText: "Enter Your Password",
+                                    hintText: "Enter your password",
                                     border: OutlineInputBorder(),
                                   ),
                                 ),
@@ -175,10 +174,7 @@ class _MyHomePageState extends State<MyHomePage> {
                               ),
                             ),
                             TextButton(
-                              onPressed: () {
-                                // Handle button press
-                                print('Borderless button pressed!');
-                              },
+                              onPressed: () {},
                               child: Text(
                                 '(Create New Account)',
                                 style: TextStyle(fontSize: 18, color: Color(0xFF450B00), fontWeight: FontWeight.bold),
