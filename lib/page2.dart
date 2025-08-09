@@ -240,7 +240,7 @@ class _MyHomePageState extends State<MyHomePage> {
 
                             SizedBox(
                               height: 40,
-                              child: Text(""), //ADD CODE HERE TO SHOW VALIDATION ERRORS OR MSG
+                              child: Text(" "), //ADD CODE HERE TO SHOW VALIDATION ERRORS OR MSG
                             ),
 
                             Padding(
