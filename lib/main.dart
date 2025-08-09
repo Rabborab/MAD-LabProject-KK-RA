@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:mad_project_kk_ra/page2.dart';
 import 'package:mad_project_kk_ra/page3.dart';
+import 'package:mad_project_kk_ra/page4.dart';
 
 
 void main() {
   //runApp(const MyApp()); //page1
   //runApp(const Page2()); //page2
-  runApp(const Page3()); //page3
+  //runApp(const Page3()); //page3
+  runApp(const Page4()); //page4
 }
 
 class MyApp extends StatelessWidget {

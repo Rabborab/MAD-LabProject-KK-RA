@@ -1,0 +1,301 @@
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+
+class Page4 extends StatelessWidget {
+  const Page4({super.key});
+
+  // This widget is the root of your application.
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Page4',
+      home: const MyHomePage(title: 'Page4'),
+    );
+  }
+}
+
+class MyHomePage extends StatefulWidget {
+  const MyHomePage({super.key, required this.title});
+
+  final String title;
+
+  @override
+  State<MyHomePage> createState() => _MyHomePageState();
+}
+
+class _MyHomePageState extends State<MyHomePage> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Color(0xff8d78ff),
+      //FF7858FF
+      appBar: PreferredSize(
+        preferredSize: Size.fromHeight(100),
+        child: AppBar(
+          backgroundColor: Color(0xFFFFB300),
+          automaticallyImplyLeading: false, // Disable default back button
+          flexibleSpace: Stack(
+            children: [
+              // Centered Image
+              Center(
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 25),
+                  // vertically center the image
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(50),
+                    child: Image.asset(
+                      "assets/images/Picture2.jpg",
+                      width: 100,
+                      height: 100,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                ),
+              ),
+              // Back button on the left
+              Positioned(
+                top: 46,
+                left: 26,
+                child: IconButton(
+                  onPressed: () {},
+                  icon: Icon(Icons.menu, color: Color(0xFFEBF8FF), size: 50),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+
+      body: SingleChildScrollView(
+        child: Container(
+          color: Color(0xFFFFB300),
+          child: Padding(
+            padding: const EdgeInsets.only(top: 18.0),
+            child: Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(40),
+                  topRight: Radius.circular(40),
+                ),
+                color: Color(0xff8d78ff),
+              ),
+              child: Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(
+                      left: 28.0,
+                      right: 28.0,
+                      top: 40.0,
+                      bottom: 24,
+                    ),
+                    child: Text(
+                      "My Trips",
+                      style: TextStyle(
+                        fontSize: 30,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 20.0,
+                      vertical: 10,
+                    ),
+                    child: Column(
+                      children: [
+                        Container(
+                          padding: EdgeInsets.symmetric(vertical: 16),
+                          child: Center(
+                            child: Wrap(
+                              spacing: 20,
+                              runSpacing: 20,
+                              alignment: WrapAlignment.center,
+                              children: [
+                                SizedBox(
+                                  width: 160,
+                                  height: 110,
+                                  child: OutlinedButton(
+                                    onPressed: () {},
+                                    style: OutlinedButton.styleFrom(
+                                      backgroundColor: Color(0xFF4C37B8),
+                                      minimumSize: Size(160, 50),
+                                    ),
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Image.asset(
+                                          "assets/images/3.jpg",
+                                          width: 180,
+                                          height: 50,
+                                        ),
+                                        Text(
+                                          "Create Trip Plan",
+                                          style: TextStyle(
+                                            fontSize: 18,
+                                            fontWeight: FontWeight.w600,
+                                            color: Color(0xFFEBF8FF),
+                                          ),
+                                          textAlign: TextAlign.center,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(
+                                  width: 165,
+                                  height: 60,
+                                  child: OutlinedButton(
+                                    onPressed: () {},
+                                    style: OutlinedButton.styleFrom(
+                                      backgroundColor: Color(0xFF4C37B8),
+                                      minimumSize: Size(160, 50),
+                                    ),
+                                    child: Text(
+                                      "Add Trip Members",
+                                      style: TextStyle(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.w600,
+                                        color: Color(0xFFEBF8FF),
+                                      ),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(
+                                  width: 165,
+                                  height: 60,
+                                  child: OutlinedButton(
+                                    onPressed: () {},
+                                    style: OutlinedButton.styleFrom(
+                                      backgroundColor: Color(0xFF4C37B8),
+                                      minimumSize: Size(160, 50),
+                                    ),
+                                    child: Text(
+                                      "All Trips",
+                                      style: TextStyle(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.w600,
+                                        color: Color(0xFFEBF8FF),
+                                      ),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(
+                                  width: 165,
+                                  height: 60,
+                                  child: OutlinedButton(
+                                    onPressed: () {},
+                                    style: OutlinedButton.styleFrom(
+                                      backgroundColor: Color(0xFF4C37B8),
+                                      minimumSize: Size(160, 50),
+                                    ),
+                                    child: Text(
+                                      "Trip Chats",
+                                      style: TextStyle(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.w600,
+                                        color: Color(0xFFEBF8FF),
+                                      ),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(
+                                  width: 165,
+                                  height: 60,
+                                  child: OutlinedButton(
+                                    onPressed: () {},
+                                    style: OutlinedButton.styleFrom(
+                                      backgroundColor: Color(0xFF4C37B8),
+                                      minimumSize: Size(160, 50),
+                                    ),
+                                    child: Text(
+                                      "Expense Tracker",
+                                      style: TextStyle(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.w600,
+                                        color: Color(0xFFEBF8FF),
+                                      ),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(
+                                  width: 165,
+                                  height: 60,
+                                  child: OutlinedButton(
+                                    onPressed: () {},
+                                    style: OutlinedButton.styleFrom(
+                                      backgroundColor: Color(0xFF4C37B8),
+                                      minimumSize: Size(160, 50),
+                                    ),
+                                    child: Text(
+                                      "Itinerary Builder",
+                                      style: TextStyle(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.w600,
+                                        color: Color(0xFFEBF8FF),
+                                      ),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(
+                                  width: 165,
+                                  height: 60,
+                                  child: OutlinedButton(
+                                    onPressed: () {},
+                                    style: OutlinedButton.styleFrom(
+                                      backgroundColor: Color(0xFF4C37B8),
+                                      minimumSize: Size(160, 50),
+                                    ),
+                                    child: Text(
+                                      "Trip Memories",
+                                      style: TextStyle(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.w600,
+                                        color: Color(0xFFEBF8FF),
+                                      ),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(
+                                  width: 165,
+                                  height: 60,
+                                  child: OutlinedButton(
+                                    onPressed: () {},
+                                    style: OutlinedButton.styleFrom(
+                                      backgroundColor: Color(0xFF4C37B8),
+                                      minimumSize: Size(160, 50),
+                                    ),
+                                    child: Text(
+                                      "Packing List Organizer",
+                                      style: TextStyle(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.w600,
+                                        color: Color(0xFFEBF8FF),
+                                      ),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+      // This trailing comma makes auto-formatting nicer for build methods.
+    );
+  }
+}
