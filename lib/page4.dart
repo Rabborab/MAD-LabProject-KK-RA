@@ -112,36 +112,62 @@ class _MyHomePageState extends State<MyHomePage> {
                               runSpacing: 20,
                               alignment: WrapAlignment.center,
                               children: [
-                                SizedBox(
-                                  width: 160,
-                                  height: 110,
-                                  child: OutlinedButton(
-                                    onPressed: () {},
-                                    style: OutlinedButton.styleFrom(
-                                      backgroundColor: Color(0xFF4C37B8),
-                                      minimumSize: Size(160, 50),
-                                    ),
-                                    child: Column(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Image.asset(
-                                          "assets/images/3.jpg",
-                                          width: 180,
-                                          height: 50,
-                                        ),
-                                        Text(
-                                          "Create Trip Plan",
-                                          style: TextStyle(
-                                            fontSize: 18,
-                                            fontWeight: FontWeight.w600,
-                                            color: Color(0xFFEBF8FF),
+
+                                Container(
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(20.0),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black.withOpacity(0.4), // darker shadow
+                                        blurRadius: 20, // how soft the shadow is
+                                        spreadRadius: 2, // makes shadow a bit larger
+                                        offset: const Offset(0, 8), // moves shadow down for floating effect
+                                      ),
+                                    ],
+                                  ),
+                                  child: SizedBox(
+                                    width: 260,
+                                    height: 190,
+                                    child: ElevatedButton(
+                                      onPressed: () {},
+                                      style: ButtonStyle(
+                                        shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+                                          RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(20.0),
                                           ),
-                                          textAlign: TextAlign.center,
                                         ),
-                                      ],
+                                        backgroundColor: const WidgetStatePropertyAll(Color(0xFF4C37B8)),
+                                        elevation: const WidgetStatePropertyAll(0), // disable default shadow
+                                      ),
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          ClipRRect(
+                                            borderRadius: BorderRadius.circular(20.0),
+                                            child: Image.asset(
+                                              "assets/images/3.jpg",
+                                              width: 190,
+                                              height: 140,
+                                              fit: BoxFit.cover,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 8),
+                                          const Text(
+                                            "Create Trip Plan",
+                                            style: TextStyle(
+                                              fontSize: 18,
+                                              fontWeight: FontWeight.w600,
+                                              color: Color(0xFFEBF8FF),
+                                            ),
+                                            textAlign: TextAlign.center,
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                   ),
                                 ),
+
+
                                 SizedBox(
                                   width: 165,
                                   height: 60,
