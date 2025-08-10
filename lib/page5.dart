@@ -239,7 +239,7 @@ class _MyHomePageState extends State<MyHomePage> {
                               child: Padding(
                                 padding: const EdgeInsets.only(top: 13.0, bottom: 8.0),
                                 child: TextField(
-                                  keyboardType: TextInputType.number,
+                                  keyboardType: TextInputType.text,
                                   decoration: InputDecoration(
                                     filled: true,
                                     fillColor: Color(0xffffffff),
@@ -251,7 +251,7 @@ class _MyHomePageState extends State<MyHomePage> {
                                         fontSize: 16,
                                       ),
                                     ),
-                                    hintText: "Enter number of members",
+                                    hintText: "Enter username of members",
                                     border: OutlineInputBorder(),
                                   ),
                                 ),
