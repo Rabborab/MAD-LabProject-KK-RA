@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 class Page13 extends StatelessWidget {
   const Page13({super.key});
@@ -115,24 +114,41 @@ class _MyHomePageState extends State<MyHomePage> {
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             Padding(
-                              padding: const EdgeInsets.all(28.0),
+                              padding: const EdgeInsets.only(top: 50.0, right: 50, left: 50),
                               child: TextField(
                                 decoration: InputDecoration(
                                   border: OutlineInputBorder(),
                                 label: Text('Search Destination',
-                                  style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: Color(0xffffffff)),
+                                  style: TextStyle(fontWeight: FontWeight.w700, color: Color(0xff002A86), fontSize: 20),
                                 ),
                                   hintText: 'Enter a location'
                                 ),
                               ),
                             ),
 
-                            OutlinedButton(onPressed: (){},
-                                child:Text("Search") ),
+
+                               Padding(
+                                 padding: const EdgeInsets.only(top:30, bottom: 30.0),
+                                 child: OutlinedButton(
+                                  onPressed: () {},
+                                  style: OutlinedButton.styleFrom(
+                                    minimumSize: Size(100.0, 50.0),
+                                    backgroundColor: Color(0xffBDE986),
+                                  ),
+                                  child: Text(
+                                    "Search",
+                                    style: TextStyle(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.w800,
+                                        color: Color(0xff0E2B16)
+                                    ),
+                                  ),
+                                                               ),
+                               ),
 
                             SizedBox(
                                 height: 600,
-                                child:Text("Chat API - FireBase")
+                                child:Text("{Chat API - FireBase}")
                             )
 
 
