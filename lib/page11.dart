@@ -21,31 +21,17 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-
   List<Map<String, String>> items = [
-    {
-      "number": "1",
-      "name": "item1_Name",
-      "description": "This is item 1 details and description.",
-    },
-    {
-      "number": "2",
-      "name": "item2_Name",
-      "description": "This is item 2 details and description.",
-    },
-    {
-      "number": "3",
-      "name": "item3_Name",
-      "description": "This is item 3 details and description.",
-    },
-    {
-      "number": "4",
-      "name": "item4_Name",
-      "description": "This is item 4 details and description.",
-    },
+    {"number": "1", "name": "item1_Name", "description": "This is item 1 details and description."},
+    {"number": "2", "name": "item2_Name", "description": "This is item 2 details and description."},
+    {"number": "3", "name": "item3_Name", "description": "This is item 3 details and description."},
+    {"number": "4", "name": "item4_Name", "description": "This is item 4 details and description."},
   ];
 
   List<bool> showDetails = [false, false, false, false];
+
+  bool showItineraryList = false;
+  bool showTripCalendar = false;
 
   @override
   Widget build(BuildContext context) {
@@ -145,7 +131,6 @@ class _MyHomePageState extends State<MyHomePage> {
                                 style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: Color(0xffffffff)),
                               ),
                             ),
-
                             Padding(
                               padding: const EdgeInsets.only(
                                 top: 20.0,
@@ -177,7 +162,6 @@ class _MyHomePageState extends State<MyHomePage> {
                                 onChanged: (value) {},
                               ),
                             ),
-
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                               children: [
@@ -185,7 +169,12 @@ class _MyHomePageState extends State<MyHomePage> {
                                   width: 165,
                                   height: 60,
                                   child: OutlinedButton(
-                                    onPressed: () {},
+                                    onPressed: () {
+                                      setState(() {
+                                        showItineraryList = true;
+                                        showTripCalendar = false;
+                                      });
+                                    },
                                     style: OutlinedButton.styleFrom(
                                       backgroundColor: Color(0xFF4C37B8),
                                       minimumSize: Size(160, 50),
@@ -204,7 +193,12 @@ class _MyHomePageState extends State<MyHomePage> {
                                   width: 165,
                                   height: 60,
                                   child: OutlinedButton(
-                                    onPressed: () {},
+                                    onPressed: () {
+                                      setState(() {
+                                        showTripCalendar = true;
+                                        showItineraryList = false;
+                                      });
+                                    },
                                     style: OutlinedButton.styleFrom(
                                       backgroundColor: Color(0xFF4C37B8),
                                       minimumSize: Size(160, 50),
@@ -219,103 +213,97 @@ class _MyHomePageState extends State<MyHomePage> {
                                     ),
                                   ),
                                 ),
-
                               ],
                             ),
-
-                            // below container should be visible only when "View itinerary list" button is clicked
-                            Container(
-                              width: 370,
-                              decoration: BoxDecoration(
+                            if (showItineraryList)
+                              Container(
+                                width: 370,
+                                decoration: BoxDecoration(
                                   color: Color(0xfffff3b8),
-                                  border: Border.all(color: Colors.grey,width: 2.0,),
-                                  borderRadius: BorderRadius.circular(20)
-                              ) ,
-                              child: Column(
-                                children: List.generate(items.length, (index) {
-                                  final trip = items[index];
-                                  return Column(
-                                    children: [
-                                      Padding(
-                                        padding: const EdgeInsets.only(top:15.0, bottom:10),
-                                        child: SizedBox(
-                                          width: 200,
-                                          height: 40,
-                                          child: ElevatedButton(
-                                            style: ElevatedButton.styleFrom(
-                                              shape: StadiumBorder(),
-                                              backgroundColor: Colors.white,
-                                              foregroundColor: Colors.black,
-                                              padding: EdgeInsets.zero,
+                                  border: Border.all(color: Colors.grey, width: 2.0),
+                                  borderRadius: BorderRadius.circular(20),
+                                ),
+                                child: Column(
+                                  children: List.generate(items.length, (index) {
+                                    final trip = items[index];
+                                    return Column(
+                                      children: [
+                                        Padding(
+                                          padding: const EdgeInsets.only(top: 15.0, bottom: 10),
+                                          child: SizedBox(
+                                            width: 200,
+                                            height: 40,
+                                            child: ElevatedButton(
+                                              style: ElevatedButton.styleFrom(
+                                                shape: StadiumBorder(),
+                                                backgroundColor: Colors.white,
+                                                foregroundColor: Colors.black,
+                                                padding: EdgeInsets.zero,
+                                              ),
+                                              onPressed: () {
+                                                setState(() {
+                                                  showDetails[index] = !showDetails[index];
+                                                });
+                                              },
+                                              child: Text(trip["name"]!, textAlign: TextAlign.center),
                                             ),
-                                            onPressed: () {
-                                              setState(() {
-                                                showDetails[index] = !showDetails[index];
-                                              });
-                                            },
-                                            child: Text(trip["name"]!, textAlign: TextAlign.center),
                                           ),
                                         ),
-                                      ),
-
-                                      if (showDetails[index])
-                                        Padding(
-                                          padding: const EdgeInsets.only(bottom: 20.0),
-                                          child: Container(
-                                            width: 300,
-                                            padding: EdgeInsets.all(10),
-                                            decoration: BoxDecoration(
-                                              color: Colors.white,
-                                              borderRadius: BorderRadius.circular(8),
+                                        if (showDetails[index])
+                                          Padding(
+                                            padding: const EdgeInsets.only(bottom: 20.0),
+                                            child: Container(
+                                              width: 300,
+                                              padding: EdgeInsets.all(10),
+                                              decoration: BoxDecoration(
+                                                color: Colors.white,
+                                                borderRadius: BorderRadius.circular(8),
+                                              ),
+                                              child: Text(trip["description"]!),
                                             ),
-                                            child: Text(trip["description"]!),
                                           ),
-                                        )
-                                    ],
-                                  );
-                                }),
+                                      ],
+                                    );
+                                  }),
+                                ),
                               ),
-                            ),
-
-                            // container should be visible only when the button "View trip Calendar" is pressed
-                            Container(
-                              width: 370,
-                              height: 100,
-                              decoration: BoxDecoration(
+                            if (showTripCalendar)
+                              Container(
+                                width: 370,
+                                height: 100,
+                                decoration: BoxDecoration(
                                   color: Color(0xfffff3b8),
-                                  border: Border.all(color: Colors.grey,width: 2.0,),
-                                  borderRadius: BorderRadius.circular(20)
-                              ) ,
-                              child: Padding(
-                                padding: const EdgeInsets.all(30.0),
-                                child: Text("{API here - Cal.com}"),
-                              )
-
-                            ),
-
+                                  border: Border.all(color: Colors.grey, width: 2.0),
+                                  borderRadius: BorderRadius.circular(20),
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(30.0),
+                                  child: Text("{API here - Cal.com}"),
+                                ),
+                              ),
                             Padding(
                               padding: const EdgeInsets.all(18.0),
                               child: Container(
                                 decoration: BoxDecoration(
-                                    color: Color(0xfffff3b8),
-                                  border: Border.all(color: Colors.grey,width: 2.0,),
-                                  borderRadius: BorderRadius.circular(20)
-                                ) ,
-
+                                  color: Color(0xfffff3b8),
+                                  border: Border.all(color: Colors.grey, width: 2.0),
+                                  borderRadius: BorderRadius.circular(20),
+                                ),
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                                   spacing: 20,
                                   children: [
                                     Padding(
-                                      padding: const EdgeInsets.only(top:20, bottom: 18.0),
-                                      child: Text("Add to Itinerary", style: TextStyle(
-                                        color: Color(0xff002A86),
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 18,
-                                      ),
+                                      padding: const EdgeInsets.only(top: 20, bottom: 18.0),
+                                      child: Text(
+                                        "Add to Itinerary",
+                                        style: TextStyle(
+                                          color: Color(0xff002A86),
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 18,
+                                        ),
                                       ),
                                     ),
-
                                     SizedBox(
                                       width: 300,
                                       child: TextField(
@@ -395,11 +383,7 @@ class _MyHomePageState extends State<MyHomePage> {
                                   ],
                                 ),
                               ),
-                            )
-
-
-
-
+                            ),
                           ],
                         ),
                       ),
