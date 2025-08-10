@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 class Page4 extends StatelessWidget {
   const Page4({super.key});
@@ -109,7 +108,7 @@ class _MyHomePageState extends State<MyHomePage> {
                           child: Center(
                             child: Wrap(
                               spacing: 20,
-                              runSpacing: 20,
+                              runSpacing: 50,
                               alignment: WrapAlignment.center,
                               children: [
 
@@ -118,7 +117,7 @@ class _MyHomePageState extends State<MyHomePage> {
                                     borderRadius: BorderRadius.circular(20.0),
                                     boxShadow: [
                                       BoxShadow(
-                                        color: Colors.black.withOpacity(0.4), // darker shadow
+                                        color: Colors.black.withValues(alpha: 0.4), // darker shadow
                                         blurRadius: 20, // how soft the shadow is
                                         spreadRadius: 2, // makes shadow a bit larger
                                         offset: const Offset(0, 8), // moves shadow down for floating effect
@@ -145,7 +144,7 @@ class _MyHomePageState extends State<MyHomePage> {
                                           ClipRRect(
                                             borderRadius: BorderRadius.circular(20.0),
                                             child: Image.asset(
-                                              "assets/images/3.jpg",
+                                              "assets/images/9.png",
                                               width: 190,
                                               height: 140,
                                               fit: BoxFit.cover,
@@ -167,147 +166,390 @@ class _MyHomePageState extends State<MyHomePage> {
                                   ),
                                 ),
 
+                                Container(
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(20.0),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black.withValues(alpha: 0.4), // darker shadow
+                                        blurRadius: 20, // how soft the shadow is
+                                        spreadRadius: 2, // makes shadow a bit larger
+                                        offset: const Offset(0, 8), // moves shadow down for floating effect
+                                      ),
+                                    ],
+                                  ),
+                                  child: SizedBox(
+                                    width: 260,
+                                    height: 190,
+                                    child: ElevatedButton(
+                                      onPressed: () {},
+                                      style: ButtonStyle(
+                                        shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+                                          RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(20.0),
+                                          ),
+                                        ),
+                                        backgroundColor: const WidgetStatePropertyAll(Color(0xFF4C37B8)),
+                                        elevation: const WidgetStatePropertyAll(0), // disable default shadow
+                                      ),
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          ClipRRect(
+                                            borderRadius: BorderRadius.circular(20.0),
+                                            child: Image.asset(
+                                              "assets/images/8.png",
+                                              width: 190,
+                                              height: 140,
+                                              fit: BoxFit.cover,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 8),
+                                          const Text(
+                                            "Add Trip Members",
+                                            style: TextStyle(
+                                              fontSize: 18,
+                                              fontWeight: FontWeight.w600,
+                                              color: Color(0xFFEBF8FF),
+                                            ),
+                                            textAlign: TextAlign.center,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
 
-                                SizedBox(
-                                  width: 165,
-                                  height: 60,
-                                  child: OutlinedButton(
-                                    onPressed: () {},
-                                    style: OutlinedButton.styleFrom(
-                                      backgroundColor: Color(0xFF4C37B8),
-                                      minimumSize: Size(160, 50),
-                                    ),
-                                    child: Text(
-                                      "Add Trip Members",
-                                      style: TextStyle(
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.w600,
-                                        color: Color(0xFFEBF8FF),
+                                Container(
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(20.0),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black.withValues(alpha: 0.4), // darker shadow
+                                        blurRadius: 20, // how soft the shadow is
+                                        spreadRadius: 2, // makes shadow a bit larger
+                                        offset: const Offset(0, 8), // moves shadow down for floating effect
                                       ),
-                                      textAlign: TextAlign.center,
+                                    ],
+                                  ),
+                                  child: SizedBox(
+                                    width: 260,
+                                    height: 190,
+                                    child: ElevatedButton(
+                                      onPressed: () {},
+                                      style: ButtonStyle(
+                                        shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+                                          RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(20.0),
+                                          ),
+                                        ),
+                                        backgroundColor: const WidgetStatePropertyAll(Color(0xFF4C37B8)),
+                                        elevation: const WidgetStatePropertyAll(0), // disable default shadow
+                                      ),
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          ClipRRect(
+                                            borderRadius: BorderRadius.circular(20.0),
+                                            child: Image.asset(
+                                              "assets/images/10.png",
+                                              width: 190,
+                                              height: 140,
+                                              fit: BoxFit.cover,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 8),
+                                          const Text(
+                                            "All Trips",
+                                            style: TextStyle(
+                                              fontSize: 18,
+                                              fontWeight: FontWeight.w600,
+                                              color: Color(0xFFEBF8FF),
+                                            ),
+                                            textAlign: TextAlign.center,
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                   ),
                                 ),
-                                SizedBox(
-                                  width: 165,
-                                  height: 60,
-                                  child: OutlinedButton(
-                                    onPressed: () {},
-                                    style: OutlinedButton.styleFrom(
-                                      backgroundColor: Color(0xFF4C37B8),
-                                      minimumSize: Size(160, 50),
-                                    ),
-                                    child: Text(
-                                      "All Trips",
-                                      style: TextStyle(
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.w600,
-                                        color: Color(0xFFEBF8FF),
+
+                                Container(
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(20.0),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black.withValues(alpha: 0.4), // darker shadow
+                                        blurRadius: 20, // how soft the shadow is
+                                        spreadRadius: 2, // makes shadow a bit larger
+                                        offset: const Offset(0, 8), // moves shadow down for floating effect
                                       ),
-                                      textAlign: TextAlign.center,
+                                    ],
+                                  ),
+                                  child: SizedBox(
+                                    width: 260,
+                                    height: 190,
+                                    child: ElevatedButton(
+                                      onPressed: () {},
+                                      style: ButtonStyle(
+                                        shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+                                          RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(20.0),
+                                          ),
+                                        ),
+                                        backgroundColor: const WidgetStatePropertyAll(Color(0xFF4C37B8)),
+                                        elevation: const WidgetStatePropertyAll(0), // disable default shadow
+                                      ),
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          ClipRRect(
+                                            borderRadius: BorderRadius.circular(20.0),
+                                            child: Image.asset(
+                                              "assets/images/14.png",
+                                              width: 190,
+                                              height: 140,
+                                              fit: BoxFit.cover,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 8),
+                                          const Text(
+                                            "Trip Chats",
+                                            style: TextStyle(
+                                              fontSize: 18,
+                                              fontWeight: FontWeight.w600,
+                                              color: Color(0xFFEBF8FF),
+                                            ),
+                                            textAlign: TextAlign.center,
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                   ),
                                 ),
-                                SizedBox(
-                                  width: 165,
-                                  height: 60,
-                                  child: OutlinedButton(
-                                    onPressed: () {},
-                                    style: OutlinedButton.styleFrom(
-                                      backgroundColor: Color(0xFF4C37B8),
-                                      minimumSize: Size(160, 50),
-                                    ),
-                                    child: Text(
-                                      "Trip Chats",
-                                      style: TextStyle(
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.w600,
-                                        color: Color(0xFFEBF8FF),
+
+                                Container(
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(20.0),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black.withValues(alpha: 0.4), // darker shadow
+                                        blurRadius: 20, // how soft the shadow is
+                                        spreadRadius: 2, // makes shadow a bit larger
+                                        offset: const Offset(0, 8), // moves shadow down for floating effect
                                       ),
-                                      textAlign: TextAlign.center,
+                                    ],
+                                  ),
+                                  child: SizedBox(
+                                    width: 260,
+                                    height: 190,
+                                    child: ElevatedButton(
+                                      onPressed: () {},
+                                      style: ButtonStyle(
+                                        shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+                                          RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(20.0),
+                                          ),
+                                        ),
+                                        backgroundColor: const WidgetStatePropertyAll(Color(0xFF4C37B8)),
+                                        elevation: const WidgetStatePropertyAll(0), // disable default shadow
+                                      ),
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          ClipRRect(
+                                            borderRadius: BorderRadius.circular(20.0),
+                                            child: Image.asset(
+                                              "assets/images/16.jpg",
+                                              width: 190,
+                                              height: 140,
+                                              fit: BoxFit.cover,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 8),
+                                          const Text(
+                                            "Expense Tracker",
+                                            style: TextStyle(
+                                              fontSize: 18,
+                                              fontWeight: FontWeight.w600,
+                                              color: Color(0xFFEBF8FF),
+                                            ),
+                                            textAlign: TextAlign.center,
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                   ),
                                 ),
-                                SizedBox(
-                                  width: 165,
-                                  height: 60,
-                                  child: OutlinedButton(
-                                    onPressed: () {},
-                                    style: OutlinedButton.styleFrom(
-                                      backgroundColor: Color(0xFF4C37B8),
-                                      minimumSize: Size(160, 50),
-                                    ),
-                                    child: Text(
-                                      "Expense Tracker",
-                                      style: TextStyle(
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.w600,
-                                        color: Color(0xFFEBF8FF),
+
+                                Container(
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(20.0),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black.withValues(alpha: 0.4), // darker shadow
+                                        blurRadius: 20, // how soft the shadow is
+                                        spreadRadius: 2, // makes shadow a bit larger
+                                        offset: const Offset(0, 8), // moves shadow down for floating effect
                                       ),
-                                      textAlign: TextAlign.center,
+                                    ],
+                                  ),
+                                  child: SizedBox(
+                                    width: 260,
+                                    height: 190,
+                                    child: ElevatedButton(
+                                      onPressed: () {},
+                                      style: ButtonStyle(
+                                        shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+                                          RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(20.0),
+                                          ),
+                                        ),
+                                        backgroundColor: const WidgetStatePropertyAll(Color(0xFF4C37B8)),
+                                        elevation: const WidgetStatePropertyAll(0), // disable default shadow
+                                      ),
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          ClipRRect(
+                                            borderRadius: BorderRadius.circular(20.0),
+                                            child: Image.asset(
+                                              "assets/images/12.png",
+                                              width: 190,
+                                              height: 140,
+                                              fit: BoxFit.cover,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 8),
+                                          const Text(
+                                            "Itinerary Builder",
+                                            style: TextStyle(
+                                              fontSize: 18,
+                                              fontWeight: FontWeight.w600,
+                                              color: Color(0xFFEBF8FF),
+                                            ),
+                                            textAlign: TextAlign.center,
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                   ),
                                 ),
-                                SizedBox(
-                                  width: 165,
-                                  height: 60,
-                                  child: OutlinedButton(
-                                    onPressed: () {},
-                                    style: OutlinedButton.styleFrom(
-                                      backgroundColor: Color(0xFF4C37B8),
-                                      minimumSize: Size(160, 50),
-                                    ),
-                                    child: Text(
-                                      "Itinerary Builder",
-                                      style: TextStyle(
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.w600,
-                                        color: Color(0xFFEBF8FF),
+
+                                Container(
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(20.0),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black.withValues(alpha: 0.4), // darker shadow
+                                        blurRadius: 20, // how soft the shadow is
+                                        spreadRadius: 2, // makes shadow a bit larger
+                                        offset: const Offset(0, 8), // moves shadow down for floating effect
                                       ),
-                                      textAlign: TextAlign.center,
+                                    ],
+                                  ),
+                                  child: SizedBox(
+                                    width: 260,
+                                    height: 190,
+                                    child: ElevatedButton(
+                                      onPressed: () {},
+                                      style: ButtonStyle(
+                                        shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+                                          RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(20.0),
+                                          ),
+                                        ),
+                                        backgroundColor: const WidgetStatePropertyAll(Color(0xFF4C37B8)),
+                                        elevation: const WidgetStatePropertyAll(0), // disable default shadow
+                                      ),
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          ClipRRect(
+                                            borderRadius: BorderRadius.circular(20.0),
+                                            child: Image.asset(
+                                              "assets/images/17.jpg",
+                                              width: 190,
+                                              height: 140,
+                                              fit: BoxFit.cover,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 8),
+                                          const Text(
+                                            "Trip Memories",
+                                            style: TextStyle(
+                                              fontSize: 18,
+                                              fontWeight: FontWeight.w600,
+                                              color: Color(0xFFEBF8FF),
+                                            ),
+                                            textAlign: TextAlign.center,
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                   ),
                                 ),
-                                SizedBox(
-                                  width: 165,
-                                  height: 60,
-                                  child: OutlinedButton(
-                                    onPressed: () {},
-                                    style: OutlinedButton.styleFrom(
-                                      backgroundColor: Color(0xFF4C37B8),
-                                      minimumSize: Size(160, 50),
-                                    ),
-                                    child: Text(
-                                      "Trip Memories",
-                                      style: TextStyle(
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.w600,
-                                        color: Color(0xFFEBF8FF),
+
+                                Container(
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(20.0),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black.withValues(alpha: 0.4), // darker shadow
+                                        blurRadius: 20, // how soft the shadow is
+                                        spreadRadius: 2, // makes shadow a bit larger
+                                        offset: const Offset(0, 8), // moves shadow down for floating effect
                                       ),
-                                      textAlign: TextAlign.center,
+                                    ],
+                                  ),
+                                  child: SizedBox(
+                                    width: 260,
+                                    height: 190,
+                                    child: ElevatedButton(
+                                      onPressed: () {},
+                                      style: ButtonStyle(
+                                        shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+                                          RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(20.0),
+                                          ),
+                                        ),
+                                        backgroundColor: const WidgetStatePropertyAll(Color(0xFF4C37B8)),
+                                        elevation: const WidgetStatePropertyAll(0), // disable default shadow
+                                      ),
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          ClipRRect(
+                                            borderRadius: BorderRadius.circular(20.0),
+                                            child: Image.asset(
+                                              "assets/images/2.jpg",
+                                              width: 190,
+                                              height: 140,
+                                              fit: BoxFit.cover,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 8),
+                                          const Text(
+                                            "Packing List Organizer",
+                                            style: TextStyle(
+                                              fontSize: 18,
+                                              fontWeight: FontWeight.w600,
+                                              color: Color(0xFFEBF8FF),
+                                            ),
+                                            textAlign: TextAlign.center,
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                   ),
                                 ),
-                                SizedBox(
-                                  width: 165,
-                                  height: 60,
-                                  child: OutlinedButton(
-                                    onPressed: () {},
-                                    style: OutlinedButton.styleFrom(
-                                      backgroundColor: Color(0xFF4C37B8),
-                                      minimumSize: Size(160, 50),
-                                    ),
-                                    child: Text(
-                                      "Packing List Organizer",
-                                      style: TextStyle(
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.w600,
-                                        color: Color(0xFFEBF8FF),
-                                      ),
-                                      textAlign: TextAlign.center,
-                                    ),
-                                  ),
-                                ),
+
+
+
+
+
+
+
                               ],
                             ),
                           ),
