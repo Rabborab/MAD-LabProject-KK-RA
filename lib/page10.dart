@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 class Page10 extends StatelessWidget {
   const Page10({super.key});
@@ -110,24 +109,28 @@ class _MyHomePageState extends State<MyHomePage> {
                         borderRadius: BorderRadius.circular(25),
                       ),
                       child: Center(
-                        child: Column(
-                          spacing: 15,
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Trip Memories',
-                              style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: Color(0xffffffff)),
-                            ),
-                            SizedBox(
-                                height: 600,
-                                child:Text("API - UploadThing")
-                            )
+                        child: Padding(
+                          padding: const EdgeInsets.all(50.0),
+                          child: Column(
+                            spacing: 20,
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 18.0),
+                                child: Text(
+                                  'Trip Memories',
+                                  style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: Color(0xffffffff)),
+                                ),
+                              ),
+
+                              SizedBox(
+                                  height: 600,
+                                  child:Text("{Chat API - Upload Things}")
+                              )
 
 
-
-
-
-                          ],
+                            ],
+                          ),
                         ),
                       ),
                     ),
