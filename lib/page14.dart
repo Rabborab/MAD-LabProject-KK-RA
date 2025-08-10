@@ -144,7 +144,7 @@ class _MyHomePageState extends State<MyHomePage> {
                                           ClipRRect(
                                             borderRadius: BorderRadius.circular(20.0),
                                             child: Image.asset(
-                                              "assets/images/9.png",
+                                              "assets/images/18.jpg",
                                               width: 190,
                                               height: 140,
                                               fit: BoxFit.cover,
@@ -198,7 +198,7 @@ class _MyHomePageState extends State<MyHomePage> {
                                           ClipRRect(
                                             borderRadius: BorderRadius.circular(20.0),
                                             child: Image.asset(
-                                              "assets/images/8.png",
+                                              "assets/images/1.jpg",
                                               width: 190,
                                               height: 140,
                                               fit: BoxFit.cover,
@@ -252,7 +252,7 @@ class _MyHomePageState extends State<MyHomePage> {
                                           ClipRRect(
                                             borderRadius: BorderRadius.circular(20.0),
                                             child: Image.asset(
-                                              "assets/images/10.png",
+                                              "assets/images/3.jpg",
                                               width: 190,
                                               height: 140,
                                               fit: BoxFit.cover,
@@ -306,7 +306,7 @@ class _MyHomePageState extends State<MyHomePage> {
                                           ClipRRect(
                                             borderRadius: BorderRadius.circular(20.0),
                                             child: Image.asset(
-                                              "assets/images/14.png",
+                                              "assets/images/4.jpg",
                                               width: 190,
                                               height: 140,
                                               fit: BoxFit.cover,
@@ -360,7 +360,7 @@ class _MyHomePageState extends State<MyHomePage> {
                                           ClipRRect(
                                             borderRadius: BorderRadius.circular(20.0),
                                             child: Image.asset(
-                                              "assets/images/16.jpg",
+                                              "assets/images/5.jpg",
                                               width: 190,
                                               height: 140,
                                               fit: BoxFit.cover,
