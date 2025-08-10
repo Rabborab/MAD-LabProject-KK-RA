@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
 class Page5 extends StatelessWidget {
@@ -23,9 +22,8 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  TextEditingController _startDateController = TextEditingController();
-  TextEditingController _endDateController = TextEditingController();
-  bool _obscureText = true;
+  final TextEditingController _startDateController = TextEditingController();
+  final TextEditingController _endDateController = TextEditingController();
 
   Future<void> _pickStartDate() async {
     DateTime? pickedDate = await showDatePicker(
@@ -119,14 +117,18 @@ class _MyHomePageState extends State<MyHomePage> {
                     padding: const EdgeInsets.only(
                       left: 28.0,
                       right: 28.0,
-                      top: 40.0,
-                      bottom: 24,
+                      top: 36.0,
+                      bottom: 20,
                     ),
-                    child: Text(
-                      "My Trips",
-                      style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: Color(0xffffffff)),
+                    child: TextButton(
+                      onPressed: () {},
+                      child: Text(
+                        'My Trips',
+                        style: TextStyle(fontSize: 34, fontWeight: FontWeight.bold, color: Color(0xffffffff)),
+                      ),
                     ),
                   ),
+
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 10),
                     child: Container(
@@ -150,19 +152,9 @@ class _MyHomePageState extends State<MyHomePage> {
                           spacing: 15,
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
-                            Row(
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.only(right: 45.0, left: 8),
-                                  child: IconButton(
-                                    onPressed: (){},
-                                      icon: Icon(Icons.arrow_back_ios_new_outlined, color: Colors.white, size: 30)),
-                                ),
-                                Text(
-                                  "Create Trip Plan",
-                                  style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: Color(0xffffffff)),
-                                ),
-                              ],
+                            Text(
+                              "Create Trip Plan",
+                              style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: Color(0xffffffff)),
                             ),
                             SizedBox(
                               width: 300,

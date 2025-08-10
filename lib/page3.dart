@@ -16,6 +16,7 @@ class Page3 extends StatelessWidget {
 
 class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key, required this.title});
+
   final String title;
 
   @override
@@ -23,11 +24,10 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-
   List<Map<String, dynamic>> checklist = [
     {"text": "Need to check grp", "isChecked": false},
     {"text": "Add abc to trip 2", "isChecked": true},
-    {"text": "Verify packing list of trip 1", "isChecked": false}
+    {"text": "Verify packing list of trip 1", "isChecked": false},
   ];
 
   bool addMode = false;
@@ -57,7 +57,7 @@ class _MyHomePageState extends State<MyHomePage> {
         if (textController.text.trim().isNotEmpty) {
           checklist.add({
             "text": textController.text.trim(),
-            "isChecked": false
+            "isChecked": false,
           });
         }
         addMode = false;
@@ -68,8 +68,6 @@ class _MyHomePageState extends State<MyHomePage> {
       }
     });
   }
-
-
 
   @override
   Widget build(BuildContext context) {
@@ -86,7 +84,8 @@ class _MyHomePageState extends State<MyHomePage> {
               // Centered Image
               Center(
                 child: Padding(
-                  padding: const EdgeInsets.only(top: 25), // vertically center the image
+                  padding: const EdgeInsets.only(top: 25),
+                  // vertically center the image
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(50),
                     child: Image.asset(
@@ -104,11 +103,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 left: 26,
                 child: IconButton(
                   onPressed: () {},
-                  icon: Icon(
-                    Icons.menu,
-                    color: Color(0xFFEBF8FF),
-                    size: 50,
-                  ),
+                  icon: Icon(Icons.menu, color: Color(0xFFEBF8FF), size: 50),
                 ),
               ),
             ],
@@ -123,7 +118,10 @@ class _MyHomePageState extends State<MyHomePage> {
             padding: const EdgeInsets.only(top: 18.0),
             child: Container(
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.only(topLeft: Radius.circular(40), topRight: Radius.circular(40)),
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(40),
+                  topRight: Radius.circular(40),
+                ),
                 color: Color(0xff8d78ff),
               ),
               child: Column(
@@ -137,7 +135,11 @@ class _MyHomePageState extends State<MyHomePage> {
                     ),
                     child: Text(
                       "DASHBOARD",
-                      style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: Colors.white,),
+                      style: TextStyle(
+                        fontSize: 30,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
                     ),
                   ),
                   Padding(
@@ -157,7 +159,7 @@ class _MyHomePageState extends State<MyHomePage> {
                               children: [
                                 SizedBox(
                                   width: 165,
-                                  height:60,
+                                  height: 60,
                                   child: OutlinedButton(
                                     onPressed: () {},
                                     style: OutlinedButton.styleFrom(
@@ -177,7 +179,7 @@ class _MyHomePageState extends State<MyHomePage> {
                                 ),
                                 SizedBox(
                                   width: 165,
-                                  height:60,
+                                  height: 60,
                                   child: OutlinedButton(
                                     onPressed: () {},
                                     style: OutlinedButton.styleFrom(
@@ -197,7 +199,7 @@ class _MyHomePageState extends State<MyHomePage> {
                                 ),
                                 SizedBox(
                                   width: 165,
-                                  height:60,
+                                  height: 60,
                                   child: OutlinedButton(
                                     onPressed: () {},
                                     style: OutlinedButton.styleFrom(
@@ -217,7 +219,7 @@ class _MyHomePageState extends State<MyHomePage> {
                                 ),
                                 SizedBox(
                                   width: 165,
-                                  height:60,
+                                  height: 60,
                                   child: OutlinedButton(
                                     onPressed: () {},
                                     style: OutlinedButton.styleFrom(
@@ -239,7 +241,6 @@ class _MyHomePageState extends State<MyHomePage> {
                             ),
                           ),
                         ),
-
 
                         Padding(
                           padding: const EdgeInsets.only(top: 30.0),
@@ -264,10 +265,15 @@ class _MyHomePageState extends State<MyHomePage> {
                               child: Column(
                                 children: [
                                   Padding(
-                                    padding: const EdgeInsets.only(top:24.0,right: 24,bottom: 10, left: 24),
+                                    padding: const EdgeInsets.only(
+                                      top: 24.0,
+                                      right: 24,
+                                      bottom: 10,
+                                      left: 24,
+                                    ),
                                     child: Row(
                                       mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
+                                          MainAxisAlignment.spaceBetween,
                                       children: [
                                         Text(
                                           "My Check List",
@@ -281,47 +287,95 @@ class _MyHomePageState extends State<MyHomePage> {
                                           children: [
                                             IconButton(
                                               onPressed: startDeleteMode,
-                                              icon: Icon(Icons.remove, color: Colors.white, size: 30),
+                                              icon: Icon(
+                                                Icons.remove,
+                                                color: Colors.white,
+                                                size: 30,
+                                              ),
                                               style: ButtonStyle(
-                                                backgroundColor: WidgetStateProperty.all(Colors.red.withValues(alpha: 0.8)), // light translucent green
+                                                backgroundColor:
+                                                    WidgetStateProperty.all(
+                                                      Colors.red.withValues(
+                                                        alpha: 0.8,
+                                                      ),
+                                                    ),
+                                                // light translucent green
                                                 shape: WidgetStateProperty.all(
                                                   const CircleBorder(), // bubble round shape
                                                 ),
-                                                shadowColor: WidgetStateProperty.all(Colors.black.withValues(alpha:0.5)), // shadow color
-                                                elevation: WidgetStateProperty.all(6), // shadow depth
+                                                shadowColor:
+                                                    WidgetStateProperty.all(
+                                                      Colors.black.withValues(
+                                                        alpha: 0.5,
+                                                      ),
+                                                    ),
+                                                // shadow color
+                                                elevation:
+                                                    WidgetStateProperty.all(
+                                                      6,
+                                                    ), // shadow depth
                                               ),
                                             ),
 
                                             IconButton(
                                               onPressed: startAddMode,
-                                              icon: Icon(Icons.add, color: Colors.white, size: 30),
+                                              icon: Icon(
+                                                Icons.add,
+                                                color: Colors.white,
+                                                size: 30,
+                                              ),
                                               style: ButtonStyle(
-                                                backgroundColor: WidgetStateProperty.all(Colors.lightBlue.withValues(alpha: 0.8)), // light translucent green
+                                                backgroundColor:
+                                                    WidgetStateProperty.all(
+                                                      Colors.lightBlue
+                                                          .withValues(
+                                                            alpha: 0.8,
+                                                          ),
+                                                    ),
+                                                // light translucent green
                                                 shape: WidgetStateProperty.all(
                                                   const CircleBorder(), // bubble round shape
                                                 ),
-                                                shadowColor: WidgetStateProperty.all(Colors.black.withValues(alpha:0.5)), // shadow color
-                                                elevation: WidgetStateProperty.all(6), // shadow depth
+                                                shadowColor:
+                                                    WidgetStateProperty.all(
+                                                      Colors.black.withValues(
+                                                        alpha: 0.5,
+                                                      ),
+                                                    ),
+                                                // shadow color
+                                                elevation:
+                                                    WidgetStateProperty.all(
+                                                      6,
+                                                    ), // shadow depth
                                               ),
                                             ),
-
 
                                             TextButton(
                                               onPressed: confirmAction,
                                               style: TextButton.styleFrom(
-                                                minimumSize : Size(38, 38),
-                                                backgroundColor: Colors.green.withValues(alpha: 0.8),
-                                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
+                                                minimumSize: Size(38, 38),
+                                                backgroundColor: Colors.green
+                                                    .withValues(alpha: 0.8),
+                                                shape: RoundedRectangleBorder(
+                                                  borderRadius:
+                                                      BorderRadius.circular(25),
+                                                ),
                                                 shadowColor: Colors.black54,
                                                 elevation: 6,
-                                                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                                                padding: EdgeInsets.symmetric(
+                                                  horizontal: 12,
+                                                  vertical: 12,
+                                                ),
                                               ),
                                               child: Text(
                                                 "OK",
-                                                style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+                                                style: TextStyle(
+                                                  color: Colors.white,
+                                                  fontSize: 18,
+                                                  fontWeight: FontWeight.bold,
+                                                ),
                                               ),
-                                            )
-
+                                            ),
                                           ],
                                         ),
                                       ],
@@ -329,10 +383,17 @@ class _MyHomePageState extends State<MyHomePage> {
                                   ),
 
                                   Padding(
-                                    padding: const EdgeInsets.only(bottom: 13.0, left:13.0),
+                                    padding: const EdgeInsets.only(
+                                      bottom: 13.0,
+                                      left: 13.0,
+                                    ),
                                     child: Column(
                                       children: [
-                                        for (int i = 0; i < checklist.length; i++)
+                                        for (
+                                          int i = 0;
+                                          i < checklist.length;
+                                          i++
+                                        )
                                           GestureDetector(
                                             onTap: () {
                                               if (deleteMode) {
@@ -341,25 +402,48 @@ class _MyHomePageState extends State<MyHomePage> {
                                                 });
                                               } else {
                                                 setState(() {
-                                                  checklist[i]["isChecked"] = !checklist[i]["isChecked"];
+                                                  checklist[i]["isChecked"] =
+                                                      !checklist[i]["isChecked"];
                                                 });
                                               }
                                             },
                                             child: Container(
-                                              padding: EdgeInsets.symmetric(vertical: 4, horizontal: 8),
-                                              color: deleteMode && selectedIndex == i
-                                                  ? Colors.red.withValues(alpha: 0.3)
+                                              padding: EdgeInsets.symmetric(
+                                                vertical: 4,
+                                                horizontal: 8,
+                                              ),
+                                              color:
+                                                  deleteMode &&
+                                                      selectedIndex == i
+                                                  ? Colors.red.withValues(
+                                                      alpha: 0.3,
+                                                    )
                                                   : Colors.transparent,
                                               child: Row(
                                                 children: [
                                                   Icon(
-                                                    checklist[i]["isChecked"] ? Icons.check_box : Icons.check_box_outline_blank,
-                                                    color: checklist[i]["isChecked"] ? Colors.green : Colors.grey,
+                                                    checklist[i]["isChecked"]
+                                                        ? Icons.check_box
+                                                        : Icons
+                                                              .check_box_outline_blank,
+                                                    color:
+                                                        checklist[i]["isChecked"]
+                                                        ? Colors.green
+                                                        : Colors.grey,
                                                     size: 30,
                                                   ),
                                                   SizedBox(width: 8),
-                                                  Expanded(child: Text(checklist[i]["text"], style: TextStyle(fontSize: 18, color: Color(
-                                                      0xff0023bb)),)),
+                                                  Expanded(
+                                                    child: Text(
+                                                      checklist[i]["text"],
+                                                      style: TextStyle(
+                                                        fontSize: 18,
+                                                        color: Color(
+                                                          0xff0023bb,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
                                                   SizedBox(height: 30),
                                                 ],
                                               ),
@@ -367,17 +451,26 @@ class _MyHomePageState extends State<MyHomePage> {
                                           ),
                                         if (addMode)
                                           Container(
-                                            padding: EdgeInsets.symmetric(vertical: 4, horizontal: 8),
+                                            padding: EdgeInsets.symmetric(
+                                              vertical: 4,
+                                              horizontal: 8,
+                                            ),
                                             child: Row(
                                               children: [
-                                                Icon(Icons.check_box_outline_blank, color: Colors.grey, size: 30),
+                                                Icon(
+                                                  Icons.check_box_outline_blank,
+                                                  color: Colors.grey,
+                                                  size: 30,
+                                                ),
                                                 SizedBox(width: 8),
                                                 Expanded(
                                                   child: TextField(
                                                     controller: textController,
                                                     decoration: InputDecoration(
-                                                      border: OutlineInputBorder(),
-                                                      hintText: "Enter new item",
+                                                      border:
+                                                          OutlineInputBorder(),
+                                                      hintText:
+                                                          "Enter new item",
                                                       isDense: true,
                                                     ),
                                                   ),
@@ -387,60 +480,56 @@ class _MyHomePageState extends State<MyHomePage> {
                                           ),
                                       ],
                                     ),
-                                  )
+                                  ),
                                 ],
                               ),
                             ),
                           ),
                         ),
 
+                        Padding(
+                          padding: const EdgeInsets.only(top: 30.0),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withValues(alpha: 0.5),
+                                  // Shadow color and opacity
+                                  offset: const Offset(5, 5),
+                                  // X and Y offset of the shadow
+                                  blurRadius: 10,
+                                  // How blurry the shadow is
+                                  spreadRadius: 2, // How far the shadow spreads
+                                ),
+                              ],
+                              color: Color(0xFFFFB300),
+                              borderRadius: BorderRadius.circular(25),
+                            ),
+                            //color: Color(0xFF7858FF),
+                            child: Center(
+                              child: Column(
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.all(24.0),
+                                    child: Text(
+                                      "Calendar",
+                                      style: TextStyle(
+                                        fontSize: 22,
+                                        fontWeight: FontWeight.w800,
+                                        color: Color(0xFFEBF8FF),
+                                      ),
+                                    ),
+                                  ),
 
-
-
-            Padding(
-              padding: const EdgeInsets.only(top: 30.0),
-              child: Container(
-                decoration: BoxDecoration(
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.5),
-                      // Shadow color and opacity
-                      offset: const Offset(5, 5),
-                      // X and Y offset of the shadow
-                      blurRadius: 10,
-                      // How blurry the shadow is
-                      spreadRadius: 2, // How far the shadow spreads
-                    ),
-                  ],
-                  color: Color(0xFFFFB300),
-                  borderRadius: BorderRadius.circular(25),
-                ),
-                //color: Color(0xFF7858FF),
-                child: Center(
-                  child: Column(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.all(24.0),
-                        child: Text(
-                          "Calendar",
-                          style: TextStyle(
-                            fontSize: 22,
-                            fontWeight: FontWeight.w800,
-                            color: Color(0xFFEBF8FF),
+                                  SizedBox(
+                                    height: 300,
+                                    child: Text("{API here - Cal.com}"),
+                                  ),
+                                ],
+                              ),
+                            ),
                           ),
                         ),
-                      ),
-
-                      SizedBox(
-                        height: 300,
-                        child: Text("{API here - Cal.com}"),
-                      )
-                    ],
-                  ),
-                )
-              )
-            )
-
                       ],
                     ),
                   ),
