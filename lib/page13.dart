@@ -128,7 +128,13 @@ class _MyHomePageState extends State<MyHomePage> {
                             ),
 
                             OutlinedButton(onPressed: (){},
-                                child:Text("Search") )
+                                child:Text("Search") ),
+
+                            SizedBox(
+                                height: 600,
+                                child:Text("Chat API - FireBase")
+                            )
+
 
 
 

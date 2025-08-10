@@ -118,6 +118,11 @@ class _MyHomePageState extends State<MyHomePage> {
                               'Trip Memories',
                               style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: Color(0xffffffff)),
                             ),
+                            SizedBox(
+                                height: 600,
+                                child:Text("API - UploadThing")
+                            )
+
 
 
 
