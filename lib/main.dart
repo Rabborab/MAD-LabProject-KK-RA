@@ -12,10 +12,10 @@ import 'package:flutter/material.dart';
 //import 'package:mad_project_kk_ra/page12.dart';
 //import 'package:mad_project_kk_ra/page13.dart';
 //import 'package:mad_project_kk_ra/page14.dart';
-import 'package:mad_project_kk_ra/page15.dart';
+//import 'package:mad_project_kk_ra/page15.dart';
 //import 'package:mad_project_kk_ra/page16.dart';
 //import 'package:mad_project_kk_ra/page17.dart';
-//import 'package:mad_project_kk_ra/page18.dart';
+import 'package:mad_project_kk_ra/page18.dart';
 //import 'package:mad_project_kk_ra/page19.dart';
 
 
@@ -34,10 +34,10 @@ void main() {
   //runApp(const Page12()); //page12
   //runApp(const Page13()); //page13
   //runApp(const Page14()); //page14
-  runApp(const Page15()); //page15
+  //runApp(const Page15()); //page15
   //runApp(const Page16()); //page16
   //runApp(const Page17()); //page17
-  //runApp(const Page18()); //page18
+  runApp(const Page18()); //page18
   //runApp(const Page19()); //page19
 
 }
