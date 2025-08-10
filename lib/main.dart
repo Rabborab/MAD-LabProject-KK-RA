@@ -1,22 +1,22 @@
 import 'package:flutter/material.dart';
-import 'package:mad_project_kk_ra/page2.dart';
-import 'package:mad_project_kk_ra/page3.dart';
-import 'package:mad_project_kk_ra/page4.dart';
-import 'package:mad_project_kk_ra/page5.dart';
-import 'package:mad_project_kk_ra/page6.dart';
-import 'package:mad_project_kk_ra/page7.dart';
-import 'package:mad_project_kk_ra/page8.dart';
-import 'package:mad_project_kk_ra/page9.dart';
-import 'package:mad_project_kk_ra/page10.dart';
-import 'package:mad_project_kk_ra/page11.dart';
-import 'package:mad_project_kk_ra/page12.dart';
-import 'package:mad_project_kk_ra/page13.dart';
+//import 'package:mad_project_kk_ra/page2.dart';
+//import 'package:mad_project_kk_ra/page3.dart';
+//import 'package:mad_project_kk_ra/page4.dart';
+//import 'package:mad_project_kk_ra/page5.dart';
+//import 'package:mad_project_kk_ra/page6.dart';
+//import 'package:mad_project_kk_ra/page7.dart';
+//import 'package:mad_project_kk_ra/page8.dart';
+//import 'package:mad_project_kk_ra/page9.dart';
+//import 'package:mad_project_kk_ra/page10.dart';
+//import 'package:mad_project_kk_ra/page11.dart';
+//import 'package:mad_project_kk_ra/page12.dart';
+//import 'package:mad_project_kk_ra/page13.dart';
 import 'package:mad_project_kk_ra/page14.dart';
-import 'package:mad_project_kk_ra/page15.dart';
-import 'package:mad_project_kk_ra/page16.dart';
-import 'package:mad_project_kk_ra/page17.dart';
-import 'package:mad_project_kk_ra/page18.dart';
-import 'package:mad_project_kk_ra/page19.dart';
+//import 'package:mad_project_kk_ra/page15.dart';
+//import 'package:mad_project_kk_ra/page16.dart';
+//import 'package:mad_project_kk_ra/page17.dart';
+//import 'package:mad_project_kk_ra/page18.dart';
+//import 'package:mad_project_kk_ra/page19.dart';
 
 
 void main() {
@@ -32,8 +32,8 @@ void main() {
   //runApp(const Page10()); //page10
   //runApp(const Page11()); //page11
   //runApp(const Page12()); //page12
-  runApp(const Page13()); //page13
-  //runApp(const Page14()); //page14
+  //runApp(const Page13()); //page13
+  runApp(const Page14()); //page14
   //runApp(const Page15()); //page15
   //runApp(const Page16()); //page16
   //runApp(const Page17()); //page17
