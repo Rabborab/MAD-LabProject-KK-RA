@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 class Page14 extends StatelessWidget {
   const Page14({super.key});
 
+  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -15,6 +15,7 @@ class Page14 extends StatelessWidget {
 
 class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key, required this.title});
+
   final String title;
 
   @override
@@ -22,21 +23,23 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xff8D78FF),
+      backgroundColor: Color(0xff8d78ff),
+      //FF7858FF
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(100),
         child: AppBar(
           backgroundColor: Color(0xFFFFB300),
-          automaticallyImplyLeading: false,
+          automaticallyImplyLeading: false, // Disable default back button
           flexibleSpace: Stack(
             children: [
+              // Centered Image
               Center(
                 child: Padding(
                   padding: const EdgeInsets.only(top: 25),
+                  // vertically center the image
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(50),
                     child: Image.asset(
@@ -48,22 +51,20 @@ class _MyHomePageState extends State<MyHomePage> {
                   ),
                 ),
               ),
+              // Back button on the left
               Positioned(
                 top: 46,
                 left: 26,
                 child: IconButton(
                   onPressed: () {},
-                  icon: Icon(
-                    Icons.menu,
-                    color: Color(0xFFEBF8FF),
-                    size: 50,
-                  ),
+                  icon: Icon(Icons.menu, color: Color(0xFFEBF8FF), size: 50),
                 ),
               ),
             ],
           ),
         ),
       ),
+
       body: SingleChildScrollView(
         child: Container(
           color: Color(0xFFFFB300),
@@ -75,7 +76,7 @@ class _MyHomePageState extends State<MyHomePage> {
                   topLeft: Radius.circular(40),
                   topRight: Radius.circular(40),
                 ),
-                color: Color(0xff7858ff),
+                color: Color(0xff8d78ff),
               ),
               child: Column(
                 children: [
@@ -83,48 +84,314 @@ class _MyHomePageState extends State<MyHomePage> {
                     padding: const EdgeInsets.only(
                       left: 28.0,
                       right: 28.0,
-                      top: 36.0,
-                      bottom: 20,
+                      top: 40.0,
+                      bottom: 24,
                     ),
-                    child: TextButton(
-                      onPressed: () {},
-                      child: Text(
-                        'Tour Packages',
-                        style: TextStyle(fontSize: 34, fontWeight: FontWeight.bold, color: Color(0xffffffff)),
+                    child: Text(
+                      "Tour Packages",
+                      style: TextStyle(
+                        fontSize: 30,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
                       ),
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.5),
-                            offset: const Offset(5, 5),
-                            blurRadius: 10,
-                            spreadRadius: 2,
-                          ),
-                        ],
-                        color: Color(0xff89D1ff),
-                        borderRadius: BorderRadius.circular(25),
-                      ),
-                      child: Center(
-                        child: Column(
-                          spacing: 15,
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            Text(
-                              'All Trips',
-                              style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: Color(0xffffffff)),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 20.0,
+                      vertical: 10,
+                    ),
+                    child: Column(
+                      children: [
+                        Container(
+                          padding: EdgeInsets.symmetric(vertical: 16),
+                          child: Center(
+                            child: Wrap(
+                              spacing: 20,
+                              runSpacing: 50,
+                              alignment: WrapAlignment.center,
+                              children: [
+
+                                Container(
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(20.0),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black.withValues(alpha: 0.4), // darker shadow
+                                        blurRadius: 20, // how soft the shadow is
+                                        spreadRadius: 2, // makes shadow a bit larger
+                                        offset: const Offset(0, 8), // moves shadow down for floating effect
+                                      ),
+                                    ],
+                                  ),
+                                  child: SizedBox(
+                                    width: 260,
+                                    height: 190,
+                                    child: ElevatedButton(
+                                      onPressed: () {},
+                                      style: ButtonStyle(
+                                        shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+                                          RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(20.0),
+                                          ),
+                                        ),
+                                        backgroundColor: const WidgetStatePropertyAll(Color(0xFF4C37B8)),
+                                        elevation: const WidgetStatePropertyAll(0), // disable default shadow
+                                      ),
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          ClipRRect(
+                                            borderRadius: BorderRadius.circular(20.0),
+                                            child: Image.asset(
+                                              "assets/images/9.png",
+                                              width: 190,
+                                              height: 140,
+                                              fit: BoxFit.cover,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 8),
+                                          const Text(
+                                            "Location wise Tours",
+                                            style: TextStyle(
+                                              fontSize: 18,
+                                              fontWeight: FontWeight.w600,
+                                              color: Color(0xFFEBF8FF),
+                                            ),
+                                            textAlign: TextAlign.center,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+
+                                Container(
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(20.0),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black.withValues(alpha: 0.4), // darker shadow
+                                        blurRadius: 20, // how soft the shadow is
+                                        spreadRadius: 2, // makes shadow a bit larger
+                                        offset: const Offset(0, 8), // moves shadow down for floating effect
+                                      ),
+                                    ],
+                                  ),
+                                  child: SizedBox(
+                                    width: 260,
+                                    height: 190,
+                                    child: ElevatedButton(
+                                      onPressed: () {},
+                                      style: ButtonStyle(
+                                        shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+                                          RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(20.0),
+                                          ),
+                                        ),
+                                        backgroundColor: const WidgetStatePropertyAll(Color(0xFF4C37B8)),
+                                        elevation: const WidgetStatePropertyAll(0), // disable default shadow
+                                      ),
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          ClipRRect(
+                                            borderRadius: BorderRadius.circular(20.0),
+                                            child: Image.asset(
+                                              "assets/images/8.png",
+                                              width: 190,
+                                              height: 140,
+                                              fit: BoxFit.cover,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 8),
+                                          const Text(
+                                            "Group Size",
+                                            style: TextStyle(
+                                              fontSize: 18,
+                                              fontWeight: FontWeight.w600,
+                                              color: Color(0xFFEBF8FF),
+                                            ),
+                                            textAlign: TextAlign.center,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+
+                                Container(
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(20.0),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black.withValues(alpha: 0.4), // darker shadow
+                                        blurRadius: 20, // how soft the shadow is
+                                        spreadRadius: 2, // makes shadow a bit larger
+                                        offset: const Offset(0, 8), // moves shadow down for floating effect
+                                      ),
+                                    ],
+                                  ),
+                                  child: SizedBox(
+                                    width: 260,
+                                    height: 190,
+                                    child: ElevatedButton(
+                                      onPressed: () {},
+                                      style: ButtonStyle(
+                                        shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+                                          RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(20.0),
+                                          ),
+                                        ),
+                                        backgroundColor: const WidgetStatePropertyAll(Color(0xFF4C37B8)),
+                                        elevation: const WidgetStatePropertyAll(0), // disable default shadow
+                                      ),
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          ClipRRect(
+                                            borderRadius: BorderRadius.circular(20.0),
+                                            child: Image.asset(
+                                              "assets/images/10.png",
+                                              width: 190,
+                                              height: 140,
+                                              fit: BoxFit.cover,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 8),
+                                          const Text(
+                                            "Trip Duration",
+                                            style: TextStyle(
+                                              fontSize: 18,
+                                              fontWeight: FontWeight.w600,
+                                              color: Color(0xFFEBF8FF),
+                                            ),
+                                            textAlign: TextAlign.center,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+
+                                Container(
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(20.0),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black.withValues(alpha: 0.4), // darker shadow
+                                        blurRadius: 20, // how soft the shadow is
+                                        spreadRadius: 2, // makes shadow a bit larger
+                                        offset: const Offset(0, 8), // moves shadow down for floating effect
+                                      ),
+                                    ],
+                                  ),
+                                  child: SizedBox(
+                                    width: 260,
+                                    height: 190,
+                                    child: ElevatedButton(
+                                      onPressed: () {},
+                                      style: ButtonStyle(
+                                        shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+                                          RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(20.0),
+                                          ),
+                                        ),
+                                        backgroundColor: const WidgetStatePropertyAll(Color(0xFF4C37B8)),
+                                        elevation: const WidgetStatePropertyAll(0), // disable default shadow
+                                      ),
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          ClipRRect(
+                                            borderRadius: BorderRadius.circular(20.0),
+                                            child: Image.asset(
+                                              "assets/images/14.png",
+                                              width: 190,
+                                              height: 140,
+                                              fit: BoxFit.cover,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 8),
+                                          const Text(
+                                            "Activity wise Tours",
+                                            style: TextStyle(
+                                              fontSize: 18,
+                                              fontWeight: FontWeight.w600,
+                                              color: Color(0xFFEBF8FF),
+                                            ),
+                                            textAlign: TextAlign.center,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+
+                                Container(
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(20.0),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black.withValues(alpha: 0.4), // darker shadow
+                                        blurRadius: 20, // how soft the shadow is
+                                        spreadRadius: 2, // makes shadow a bit larger
+                                        offset: const Offset(0, 8), // moves shadow down for floating effect
+                                      ),
+                                    ],
+                                  ),
+                                  child: SizedBox(
+                                    width: 260,
+                                    height: 190,
+                                    child: ElevatedButton(
+                                      onPressed: () {},
+                                      style: ButtonStyle(
+                                        shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+                                          RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(20.0),
+                                          ),
+                                        ),
+                                        backgroundColor: const WidgetStatePropertyAll(Color(0xFF4C37B8)),
+                                        elevation: const WidgetStatePropertyAll(0), // disable default shadow
+                                      ),
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          ClipRRect(
+                                            borderRadius: BorderRadius.circular(20.0),
+                                            child: Image.asset(
+                                              "assets/images/16.jpg",
+                                              width: 190,
+                                              height: 140,
+                                              fit: BoxFit.cover,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 8),
+                                          const Text(
+                                            "Offers",
+                                            style: TextStyle(
+                                              fontSize: 18,
+                                              fontWeight: FontWeight.w600,
+                                              color: Color(0xFFEBF8FF),
+                                            ),
+                                            textAlign: TextAlign.center,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+
+
+
+
+
+
+                              ],
                             ),
-
-
-
-
-                          ],
+                          ),
                         ),
-                      ),
+                      ],
                     ),
                   ),
                 ],
@@ -133,6 +400,7 @@ class _MyHomePageState extends State<MyHomePage> {
           ),
         ),
       ),
+      // This trailing comma makes auto-formatting nicer for build methods.
     );
   }
 }
