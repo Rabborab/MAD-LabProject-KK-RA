@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 class Page7 extends StatelessWidget {
   const Page7({super.key});
@@ -22,6 +21,15 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
+
+  String? selectedTrip;
+
+  final List<String> tripNames = [
+    "Trip1_Name",
+    "Trip2_Name",
+    "Trip3_Name",
+    "Trip4_Name",
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -110,19 +118,87 @@ class _MyHomePageState extends State<MyHomePage> {
                         borderRadius: BorderRadius.circular(25),
                       ),
                       child: Center(
-                        child: Column(
-                          spacing: 15,
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Add Trip Members',
-                              style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: Color(0xffffffff)),
-                            ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(50.0),
+                          child: Column(
+                            spacing: 20,
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 18.0),
+                                child: Text(
+                                  'Add Trip Members',
+                                  style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: Color(0xffffffff)),
+                                ),
+                              ),
+
+                              SizedBox(
+                                width: 300,
+                                child: DropdownButtonFormField<String>(
+                                  decoration: InputDecoration(
+                                    filled: true,
+                                    fillColor: Color(0xFFffffFF),
+                                    labelText: "Select Trip Name",
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(4),
+                                    ),
+                                  ),
+                                  value: selectedTrip,
+                                  items: tripNames.map((trip) {
+                                    return DropdownMenuItem(
+                                      value: trip,
+                                      child: Text(trip,),
+                                    );
+                                  }).toList(),
+                                  onChanged: (value) {
+                                    setState(() {
+                                      selectedTrip = value;
+                                    });
+                                  },
+                                ),
+                              ),
+
+                              SizedBox(
+                                width: 300,
+                                child: Padding(
+                                  padding: const EdgeInsets.only(top: 26.0, bottom: 8.0),
+                                  child: TextField(
+                                    decoration: InputDecoration(
+                                      filled: true,
+                                      fillColor: Color(0xFFffffFF),
+                                      label: Text(
+                                        "Username",
+                                        style: TextStyle(fontWeight: FontWeight.w700, color: Color(0xff002A86), fontSize: 16),
+                                      ),
+                                      hintText: "Enter Member's Username",
+                                      border: OutlineInputBorder(),
+                                    ),
+                                  ),
+                                ),
+                              ),
+
+                              Padding(
+                                padding: const EdgeInsets.only(top: 40.0, bottom: 20),
+                                child: OutlinedButton(
+                                  onPressed: () {},
+                                  style: OutlinedButton.styleFrom(
+                                    minimumSize: Size(100.0, 50.0),
+                                    backgroundColor: Color(0xffBDE986),
+                                  ),
+                                  child: Text(
+                                    "Add",
+                                    style: TextStyle(
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.w800,
+                                      color: Color(0xff0E2B16),
+                                    ),
+                                  ),
+                                ),
+                              ),
 
 
-
-
-                          ],
+                            ],
+                          ),
                         ),
                       ),
                     ),

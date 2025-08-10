@@ -19,10 +19,6 @@ import 'package:mad_project_kk_ra/page18.dart';
 import 'package:mad_project_kk_ra/page19.dart';
 
 
-
-
-
-
 void main() {
   //runApp(const MyApp()); //page1
   //runApp(const Page2()); //page2
@@ -30,7 +26,7 @@ void main() {
   //runApp(const Page4()); //page4
   //runApp(const Page5()); //page5
   //runApp(const Page6()); //page6
-  //runApp(const Page7()); //page7
+  runApp(const Page7()); //page7
   //runApp(const Page8()); //page8
   //runApp(const Page9()); //page9
   //runApp(const Page10()); //page10
@@ -43,9 +39,6 @@ void main() {
   //runApp(const Page17()); //page17
   //runApp(const Page18()); //page18
   //runApp(const Page19()); //page19
-
-
-
 
 }
 
