@@ -285,7 +285,7 @@ class _MyHomePageState extends State<MyHomePage> {
                                   backgroundColor: Color(0xffBDE986),
                                 ),
                                 child: Text(
-                                  "CREATE",
+                                  "Create",
                                   style: TextStyle(
                                     fontSize: 18,
                                     fontWeight: FontWeight.w800,
