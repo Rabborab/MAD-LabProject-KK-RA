@@ -199,7 +199,7 @@ class _MyHomePageState extends State<MyHomePage> {
                                       style: TextStyle(
                                         fontWeight: FontWeight.w700,
                                         color: Color(0xff002A86),
-                                        fontSize: 20,
+                                        fontSize: 16,
                                       ),
                                     ),
                                     hintText: "Select start date",
