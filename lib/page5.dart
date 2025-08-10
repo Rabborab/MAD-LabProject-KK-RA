@@ -150,9 +150,19 @@ class _MyHomePageState extends State<MyHomePage> {
                           spacing: 15,
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
-                            Text(
-                              "Create Trip Plan",
-                              style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: Color(0xffffffff)),
+                            Row(
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.only(right: 45.0, left: 8),
+                                  child: IconButton(
+                                    onPressed: (){},
+                                      icon: Icon(Icons.arrow_back_ios_new_outlined, color: Colors.white, size: 30)),
+                                ),
+                                Text(
+                                  "Create Trip Plan",
+                                  style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: Color(0xffffffff)),
+                                ),
+                              ],
                             ),
                             SizedBox(
                               width: 300,
