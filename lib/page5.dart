@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:intl/intl.dart';
 
 class Page5 extends StatelessWidget {
   const Page5({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -23,25 +23,56 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  TextEditingController _passwordController = TextEditingController();
+  TextEditingController _startDateController = TextEditingController();
+  TextEditingController _endDateController = TextEditingController();
   bool _obscureText = true;
+
+  Future<void> _pickStartDate() async {
+    DateTime? pickedDate = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime(2000),
+      lastDate: DateTime(2101),
+    );
+
+    if (pickedDate != null) {
+      String formattedDate = DateFormat('yyyy-MM-dd').format(pickedDate);
+      setState(() {
+        _startDateController.text = formattedDate;
+      });
+    }
+  }
+
+  Future<void> _pickEndDate() async {
+    DateTime? pickedDate = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime(2000),
+      lastDate: DateTime(2101),
+    );
+
+    if (pickedDate != null) {
+      String formattedDate = DateFormat('yyyy-MM-dd').format(pickedDate);
+      setState(() {
+        _endDateController.text = formattedDate;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Color(0xff8D78FF),
-      //FF7858FF
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(100),
         child: AppBar(
           backgroundColor: Color(0xFFFFB300),
-          automaticallyImplyLeading: false, // Disable default back button
+          automaticallyImplyLeading: false,
           flexibleSpace: Stack(
             children: [
-              // Centered Image
               Center(
                 child: Padding(
-                  padding: const EdgeInsets.only(top: 25), // vertically center the image
+                  padding: const EdgeInsets.only(top: 25),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(50),
                     child: Image.asset(
@@ -53,16 +84,15 @@ class _MyHomePageState extends State<MyHomePage> {
                   ),
                 ),
               ),
-              // Back button on the left
               Positioned(
-                top: 50,
+                top: 46,
                 left: 26,
                 child: IconButton(
                   onPressed: () {},
                   icon: Icon(
-                    Icons.arrow_back_ios_new,
-                    color: Colors.white,
-                    size: 40,
+                    Icons.menu,
+                    color: Color(0xFFEBF8FF),
+                    size: 50,
                   ),
                 ),
               ),
@@ -70,7 +100,6 @@ class _MyHomePageState extends State<MyHomePage> {
           ),
         ),
       ),
-
       body: SingleChildScrollView(
         child: Container(
           color: Color(0xFFFFB300),
@@ -78,8 +107,11 @@ class _MyHomePageState extends State<MyHomePage> {
             padding: const EdgeInsets.only(top: 18.0),
             child: Container(
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.only(topLeft: Radius.circular(40), topRight: Radius.circular(40)),
-                color: Color(0xff8D78FF),
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(40),
+                  topRight: Radius.circular(40),
+                ),
+                color: Color(0xff7858ff),
               ),
               child: Column(
                 children: [
@@ -91,156 +123,161 @@ class _MyHomePageState extends State<MyHomePage> {
                       bottom: 24,
                     ),
                     child: Text(
-                      "CREATE NEW ACCOUNT",
-                      style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: Colors.white),
+                      "My Trips",
+                      style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: Color(0xffffffff)),
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 30.0,
-                      vertical: 10,
-                    ),
+                    padding: const EdgeInsets.symmetric(vertical: 10),
                     child: Container(
+                      constraints: BoxConstraints(
+                        minHeight: MediaQuery.of(context).size.height,
+                      ),
                       decoration: BoxDecoration(
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withValues(alpha: 0.5),
-                            // Shadow color and opacity
                             offset: const Offset(5, 5),
-                            // X and Y offset of the shadow
                             blurRadius: 10,
-                            // How blurry the shadow is
-                            spreadRadius: 2, // How far the shadow spreads
+                            spreadRadius: 2,
                           ),
                         ],
-                        color: Color(0xFFFFB300),
+                        color: Color(0xff89D1ff),
                         borderRadius: BorderRadius.circular(25),
                       ),
-                      //color: Color(0xFF7858FF),
                       child: Center(
                         child: Column(
+                          spacing: 15,
+                          mainAxisAlignment: MainAxisAlignment.start,
                           children: [
+                            Text(
+                              "Create Trip Plan",
+                              style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: Color(0xffffffff)),
+                            ),
                             SizedBox(
                               width: 300,
                               child: Padding(
-                                padding: const EdgeInsets.only(
-                                  top: 52.0,
-                                  bottom: 8.0,
-                                ),
+                                padding: const EdgeInsets.only(top: 52.0, bottom: 8.0),
                                 child: TextField(
                                   decoration: InputDecoration(
                                     filled: true,
-                                    fillColor: Color(0xFF89D1FF),
+                                    fillColor: Color(0xFFffffFF),
                                     label: Text(
-                                      "Username",
+                                      "Trip Name",
                                       style: TextStyle(fontWeight: FontWeight.w700, color: Color(0xff002A86), fontSize: 20),
                                     ),
-                                    hintText: "Enter your username",
+                                    hintText: "Enter trip Name",
                                     border: OutlineInputBorder(),
                                   ),
                                 ),
                               ),
                             ),
-
+                            // Start Date FIELD
                             SizedBox(
                               width: 300,
                               child: Padding(
-                                padding: const EdgeInsets.only(
-                                  top: 13.0,
-                                  bottom: 8.0,
+                                padding: const EdgeInsets.only(top: 13.0, bottom: 8.0),
+                                child: TextField(
+                                  controller: _startDateController,
+                                  readOnly: true,
+                                  onTap: _pickStartDate,
+                                  decoration: InputDecoration(
+                                    filled: true,
+                                    fillColor: Color(0xFFffffFF),
+                                    label: Text(
+                                      "Start Date",
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.w700,
+                                        color: Color(0xff002A86),
+                                        fontSize: 20,
+                                      ),
+                                    ),
+                                    hintText: "Select start date",
+                                    border: OutlineInputBorder(),
+                                    suffixIcon: IconButton(
+                                      icon: Icon(Icons.calendar_today),
+                                      onPressed: _pickStartDate,
+                                    ),
+                                  ),
                                 ),
+                              ),
+                            ),
+                            // END Date FIELD (new)
+                            SizedBox(
+                              width: 300,
+                              child: Padding(
+                                padding: const EdgeInsets.only(top: 13.0, bottom: 8.0),
+                                child: TextField(
+                                  controller: _endDateController,
+                                  readOnly: true,
+                                  onTap: _pickEndDate,
+                                  decoration: InputDecoration(
+                                    filled: true,
+                                    fillColor: Color(0xFFffffFF),
+                                    label: Text(
+                                      "End Date",
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.w700,
+                                        color: Color(0xff002A86),
+                                        fontSize: 20,
+                                      ),
+                                    ),
+                                    hintText: "Select end date",
+                                    border: OutlineInputBorder(),
+                                    suffixIcon: IconButton(
+                                      icon: Icon(Icons.calendar_today),
+                                      onPressed: _pickEndDate,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            SizedBox(
+                              width: 300,
+                              child: Padding(
+                                padding: const EdgeInsets.only(top: 13.0, bottom: 8.0),
                                 child: TextField(
                                   keyboardType: TextInputType.number,
-                                  inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'))],
                                   decoration: InputDecoration(
                                     filled: true,
-                                    fillColor: Color(0xFF89D1FF),
+                                    fillColor: Color(0xffffffff),
                                     label: Text(
-                                      "Phone Number",
+                                      "Members",
                                       style: TextStyle(
                                         fontWeight: FontWeight.w700,
                                         color: Color(0xff002A86),
                                         fontSize: 20,
                                       ),
                                     ),
-                                    hintText: "Enter your phone number",
+                                    hintText: "Enter number of members",
                                     border: OutlineInputBorder(),
                                   ),
                                 ),
                               ),
                             ),
-
                             SizedBox(
                               width: 300,
                               child: Padding(
-                                padding: const EdgeInsets.only(
-                                  top: 13.0,
-                                  bottom: 8.0,
-                                ),
+                                padding: const EdgeInsets.only(top: 13.0, bottom: 8.0),
                                 child: TextField(
-                                  keyboardType: TextInputType.emailAddress,
-                                  inputFormatters: [
-                                    FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z0-9@._\-+]')),
-                                  ],
+                                  minLines: 5,
+                                  maxLines: 10,
                                   decoration: InputDecoration(
                                     filled: true,
-                                    fillColor: Color(0xFF89D1FF),
+                                    fillColor: Color(0xFFffffFF),
                                     label: Text(
-                                      "Email id",
-                                      style: TextStyle(
-                                        fontWeight: FontWeight.w700,
-                                        color: Color(0xff002A86),
-                                        fontSize: 20,
-                                      ),
+                                      "Trip Description",
+                                      style: TextStyle(fontWeight: FontWeight.w700, color: Color(0xff002A86), fontSize: 20),
                                     ),
-                                    hintText: "Enter your email id",
+                                    hintText: "Tell us about your trip",
                                     border: OutlineInputBorder(),
                                   ),
                                 ),
                               ),
                             ),
-
-                            SizedBox(
-                              width: 300,
-                              child: Padding(
-                                padding: const EdgeInsets.only(
-                                  top: 13.0,
-                                  bottom: 8.0,
-                                ),
-                                child: TextField(
-                                  controller: _passwordController,
-                                  obscureText: _obscureText,
-                                  decoration: InputDecoration(
-                                    suffixIcon: IconButton(
-                                      icon: Icon(
-                                        _obscureText ? Icons.visibility_off : Icons.visibility,
-                                      ),
-                                      onPressed: () {
-                                        setState(() {
-                                          _obscureText = !_obscureText; // Toggles password visibility
-                                        });
-                                      },
-                                    ),
-                                    filled: true,
-                                    fillColor: Color(0xFF89D1FF),
-                                    label: Text(
-                                      "Password",
-                                      style: TextStyle(fontWeight: FontWeight.w700, color: Color(0xff002A86),fontSize: 20,),
-                                    ),
-                                    hintText: "Enter your password",
-                                    border: OutlineInputBorder(),
-                                  ),
-                                ),
-                              ),
-                            ),
-
-                            SizedBox(
-                              height: 40,
-                              child: Text(" "), //ADD CODE HERE TO SHOW VALIDATION ERRORS OR MSG
-                            ),
-
+                            SizedBox(height: 40, child: Text(" ")),
                             Padding(
-                              padding: const EdgeInsets.all(54.0),
+                              padding: const EdgeInsets.all(14.0),
                               child: OutlinedButton(
                                 onPressed: () {},
                                 style: OutlinedButton.styleFrom(
@@ -248,11 +285,11 @@ class _MyHomePageState extends State<MyHomePage> {
                                   backgroundColor: Color(0xffBDE986),
                                 ),
                                 child: Text(
-                                  "Submit and Login",
+                                  "Create",
                                   style: TextStyle(
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.w800,
-                                      color: Color(0xff0E2B16)
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.w800,
+                                    color: Color(0xff0E2B16),
                                   ),
                                 ),
                               ),
@@ -267,7 +304,7 @@ class _MyHomePageState extends State<MyHomePage> {
             ),
           ),
         ),
-      ), // This trailing comma makes auto-formatting nicer for build methods.
+      ),
     );
   }
 }
