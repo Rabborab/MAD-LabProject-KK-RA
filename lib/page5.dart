@@ -174,7 +174,7 @@ class _MyHomePageState extends State<MyHomePage> {
                                     fillColor: Color(0xFFffffFF),
                                     label: Text(
                                       "Trip Name",
-                                      style: TextStyle(fontWeight: FontWeight.w700, color: Color(0xff002A86), fontSize: 20),
+                                      style: TextStyle(fontWeight: FontWeight.w700, color: Color(0xff002A86), fontSize: 16),
                                     ),
                                     hintText: "Enter trip Name",
                                     border: OutlineInputBorder(),
@@ -229,7 +229,7 @@ class _MyHomePageState extends State<MyHomePage> {
                                       style: TextStyle(
                                         fontWeight: FontWeight.w700,
                                         color: Color(0xff002A86),
-                                        fontSize: 20,
+                                        fontSize: 16,
                                       ),
                                     ),
                                     hintText: "Select end date",
@@ -256,7 +256,7 @@ class _MyHomePageState extends State<MyHomePage> {
                                       style: TextStyle(
                                         fontWeight: FontWeight.w700,
                                         color: Color(0xff002A86),
-                                        fontSize: 20,
+                                        fontSize: 16,
                                       ),
                                     ),
                                     hintText: "Enter number of members",
@@ -277,7 +277,7 @@ class _MyHomePageState extends State<MyHomePage> {
                                     fillColor: Color(0xFFffffFF),
                                     label: Text(
                                       "Trip Description",
-                                      style: TextStyle(fontWeight: FontWeight.w700, color: Color(0xff002A86), fontSize: 20),
+                                      style: TextStyle(fontWeight: FontWeight.w700, color: Color(0xff002A86), fontSize: 16),
                                     ),
                                     hintText: "Tell us about your trip",
                                     border: OutlineInputBorder(),
@@ -297,7 +297,7 @@ class _MyHomePageState extends State<MyHomePage> {
                                 child: Text(
                                   "Create",
                                   style: TextStyle(
-                                    fontSize: 18,
+                                    fontSize: 20,
                                     fontWeight: FontWeight.w800,
                                     color: Color(0xff0E2B16),
                                   ),
