@@ -21,6 +21,7 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
+  // Existing sample items (will be shown in the Itinerary List)
   List<Map<String, String>> items = [
     {"number": "1", "name": "item1_Name", "description": "This is item 1 details and description."},
     {"number": "2", "name": "item2_Name", "description": "This is item 2 details and description."},
@@ -28,19 +29,50 @@ class _MyHomePageState extends State<MyHomePage> {
     {"number": "4", "name": "item4_Name", "description": "This is item 4 details and description."},
   ];
 
+  // Controls expansion of details per list item
   List<bool> showDetails = [false, false, false, false];
 
   bool showItineraryList = false;
   bool showTripCalendar = false;
 
+  // Controllers for "Add to Itinerary" inputs
+  final TextEditingController titleController = TextEditingController();
+  final TextEditingController descController = TextEditingController();
+
+  // Helper to safely add new item to the itinerary list
+  void _addToList() {
+    final title = titleController.text.trim();
+    final desc = descController.text.trim();
+    if (title.isEmpty || desc.isEmpty) return;
+
+    setState(() {
+      // Add as a new item at the end
+      items.add({
+        "number": (items.length + 1).toString(),
+        "name": title,
+        "description": desc,
+      });
+      // Maintain showDetails list length
+      showDetails.add(false);
+
+      // Ensure the list section is visible so the user sees the added item
+      showItineraryList = true;
+      showTripCalendar = false;
+
+      // Optionally clear inputs
+      titleController.clear();
+      descController.clear();
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xff8D78FF),
+      backgroundColor: const Color(0xff8D78FF),
       appBar: PreferredSize(
-        preferredSize: Size.fromHeight(100),
+        preferredSize: const Size.fromHeight(100),
         child: AppBar(
-          backgroundColor: Color(0xFFFFB300),
+          backgroundColor: const Color(0xFFFFB300),
           automaticallyImplyLeading: false,
           flexibleSpace: Stack(
             children: [
@@ -63,7 +95,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 left: 26,
                 child: IconButton(
                   onPressed: () {},
-                  icon: Icon(
+                  icon: const Icon(
                     Icons.menu,
                     color: Color(0xFFEBF8FF),
                     size: 50,
@@ -76,11 +108,11 @@ class _MyHomePageState extends State<MyHomePage> {
       ),
       body: SingleChildScrollView(
         child: Container(
-          color: Color(0xFFFFB300),
+          color: const Color(0xFFFFB300),
           child: Padding(
             padding: const EdgeInsets.only(top: 18.0),
             child: Container(
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                 borderRadius: BorderRadius.only(
                   topLeft: Radius.circular(40),
                   topRight: Radius.circular(40),
@@ -98,7 +130,7 @@ class _MyHomePageState extends State<MyHomePage> {
                     ),
                     child: TextButton(
                       onPressed: () {},
-                      child: Text(
+                      child: const Text(
                         'My Trips',
                         style: TextStyle(fontSize: 34, fontWeight: FontWeight.bold, color: Color(0xffffffff)),
                       ),
@@ -116,7 +148,7 @@ class _MyHomePageState extends State<MyHomePage> {
                             spreadRadius: 2,
                           ),
                         ],
-                        color: Color(0xff89D1ff),
+                        color: const Color(0xff89D1ff),
                         borderRadius: BorderRadius.circular(25),
                       ),
                       child: Center(
@@ -124,8 +156,8 @@ class _MyHomePageState extends State<MyHomePage> {
                           spacing: 20,
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
-                            Padding(
-                              padding: const EdgeInsets.only(top: 50.0),
+                            const Padding(
+                              padding: EdgeInsets.only(top: 50.0),
                               child: Text(
                                 'Itinerary Builder',
                                 style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: Color(0xffffffff)),
@@ -139,7 +171,7 @@ class _MyHomePageState extends State<MyHomePage> {
                                 bottom: 20,
                               ),
                               child: DropdownButtonFormField<String>(
-                                decoration: InputDecoration(
+                                decoration: const InputDecoration(
                                   filled: true,
                                   fillColor: Color(0xffffffff),
                                   label: Text(
@@ -176,10 +208,10 @@ class _MyHomePageState extends State<MyHomePage> {
                                       });
                                     },
                                     style: OutlinedButton.styleFrom(
-                                      backgroundColor: Color(0xFF4C37B8),
-                                      minimumSize: Size(160, 50),
+                                      backgroundColor: const Color(0xFF4C37B8),
+                                      minimumSize: const Size(160, 50),
                                     ),
-                                    child: Text(
+                                    child: const Text(
                                       "View Itinerary List",
                                       style: TextStyle(
                                         fontSize: 15,
@@ -200,10 +232,10 @@ class _MyHomePageState extends State<MyHomePage> {
                                       });
                                     },
                                     style: OutlinedButton.styleFrom(
-                                      backgroundColor: Color(0xFF4C37B8),
-                                      minimumSize: Size(160, 50),
+                                      backgroundColor: const Color(0xFF4C37B8),
+                                      minimumSize: const Size(160, 50),
                                     ),
-                                    child: Text(
+                                    child: const Text(
                                       "View Trip Calendar",
                                       style: TextStyle(
                                         fontSize: 15,
@@ -219,7 +251,7 @@ class _MyHomePageState extends State<MyHomePage> {
                               Container(
                                 width: 370,
                                 decoration: BoxDecoration(
-                                  color: Color(0xfffff3b8),
+                                  color: const Color(0xfffff3b8),
                                   border: Border.all(color: Colors.grey, width: 2.0),
                                   borderRadius: BorderRadius.circular(20),
                                 ),
@@ -235,7 +267,7 @@ class _MyHomePageState extends State<MyHomePage> {
                                             height: 40,
                                             child: ElevatedButton(
                                               style: ElevatedButton.styleFrom(
-                                                shape: StadiumBorder(),
+                                                shape: const StadiumBorder(),
                                                 backgroundColor: Colors.white,
                                                 foregroundColor: Colors.black,
                                                 padding: EdgeInsets.zero,
@@ -254,7 +286,7 @@ class _MyHomePageState extends State<MyHomePage> {
                                             padding: const EdgeInsets.only(bottom: 20.0),
                                             child: Container(
                                               width: 300,
-                                              padding: EdgeInsets.all(10),
+                                              padding: const EdgeInsets.all(10),
                                               decoration: BoxDecoration(
                                                 color: Colors.white,
                                                 borderRadius: BorderRadius.circular(8),
@@ -272,12 +304,12 @@ class _MyHomePageState extends State<MyHomePage> {
                                 width: 370,
                                 height: 100,
                                 decoration: BoxDecoration(
-                                  color: Color(0xfffff3b8),
+                                  color: const Color(0xfffff3b8),
                                   border: Border.all(color: Colors.grey, width: 2.0),
                                   borderRadius: BorderRadius.circular(20),
                                 ),
-                                child: Padding(
-                                  padding: const EdgeInsets.all(30.0),
+                                child: const Padding(
+                                  padding: EdgeInsets.all(30.0),
                                   child: Text("{API here - Cal.com}"),
                                 ),
                               ),
@@ -285,7 +317,7 @@ class _MyHomePageState extends State<MyHomePage> {
                               padding: const EdgeInsets.all(18.0),
                               child: Container(
                                 decoration: BoxDecoration(
-                                  color: Color(0xfffff3b8),
+                                  color: const Color(0xfffff3b8),
                                   border: Border.all(color: Colors.grey, width: 2.0),
                                   borderRadius: BorderRadius.circular(20),
                                 ),
@@ -293,8 +325,8 @@ class _MyHomePageState extends State<MyHomePage> {
                                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                                   spacing: 20,
                                   children: [
-                                    Padding(
-                                      padding: const EdgeInsets.only(top: 20, bottom: 18.0),
+                                    const Padding(
+                                      padding: EdgeInsets.only(top: 20, bottom: 18.0),
                                       child: Text(
                                         "Add to Itinerary",
                                         style: TextStyle(
@@ -307,8 +339,9 @@ class _MyHomePageState extends State<MyHomePage> {
                                     SizedBox(
                                       width: 300,
                                       child: TextField(
+                                        controller: titleController,
                                         keyboardType: TextInputType.text,
-                                        decoration: InputDecoration(
+                                        decoration: const InputDecoration(
                                           filled: true,
                                           fillColor: Color(0xffffffff),
                                           label: Text(
@@ -327,9 +360,10 @@ class _MyHomePageState extends State<MyHomePage> {
                                     SizedBox(
                                       width: 300,
                                       child: TextField(
+                                        controller: descController,
                                         minLines: 5,
                                         maxLines: 10,
-                                        decoration: InputDecoration(
+                                        decoration: const InputDecoration(
                                           filled: true,
                                           fillColor: Color(0xFFffffFF),
                                           label: Text(
@@ -347,12 +381,12 @@ class _MyHomePageState extends State<MyHomePage> {
                                         Padding(
                                           padding: const EdgeInsets.all(14.0),
                                           child: OutlinedButton(
-                                            onPressed: () {},
+                                            onPressed: _addToList,
                                             style: OutlinedButton.styleFrom(
-                                              minimumSize: Size(100.0, 50.0),
-                                              backgroundColor: Color(0xFF4C37B8),
+                                              minimumSize: const Size(100.0, 50.0),
+                                              backgroundColor: const Color(0xFF4C37B8),
                                             ),
-                                            child: Text(
+                                            child: const Text(
                                               "Add to List",
                                               style: TextStyle(
                                                 fontSize: 16,
@@ -364,12 +398,14 @@ class _MyHomePageState extends State<MyHomePage> {
                                         Padding(
                                           padding: const EdgeInsets.all(14.0),
                                           child: OutlinedButton(
-                                            onPressed: () {},
+                                            onPressed: () {
+                                              // Keep as placeholder for future calendar add
+                                            },
                                             style: OutlinedButton.styleFrom(
-                                              minimumSize: Size(100.0, 50.0),
-                                              backgroundColor: Color(0xFF4C37B8),
+                                              minimumSize: const Size(100.0, 50.0),
+                                              backgroundColor: const Color(0xFF4C37B8),
                                             ),
-                                            child: Text(
+                                            child: const Text(
                                               "Add to Calendar",
                                               style: TextStyle(
                                                 fontSize: 16,
