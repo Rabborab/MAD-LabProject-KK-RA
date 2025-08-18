@@ -1,5 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:mad_project_kk_ra/page4.dart';
+import 'package:mad_project_kk_ra/page13.dart';
+import 'package:mad_project_kk_ra/page14.dart';
+import 'package:mad_project_kk_ra/page19.dart';
+
+
 
 class Page3 extends StatelessWidget {
   const Page3({super.key});
