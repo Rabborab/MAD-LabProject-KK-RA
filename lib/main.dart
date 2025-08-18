@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-//import 'package:mad_project_kk_ra/page2.dart';
-//import 'package:mad_project_kk_ra/page3.dart';
+import 'package:mad_project_kk_ra/page2.dart';
+import 'package:mad_project_kk_ra/page3.dart';
 //import 'package:mad_project_kk_ra/page4.dart';
 //import 'package:mad_project_kk_ra/page5.dart';
 //import 'package:mad_project_kk_ra/page6.dart';
@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 //import 'package:mad_project_kk_ra/page8.dart';
 //import 'package:mad_project_kk_ra/page9.dart';
 //import 'package:mad_project_kk_ra/page10.dart';
-import 'package:mad_project_kk_ra/page11.dart';
+//import 'package:mad_project_kk_ra/page11.dart';
 //import 'package:mad_project_kk_ra/page12.dart';
 //import 'package:mad_project_kk_ra/page13.dart';
 //import 'package:mad_project_kk_ra/page14.dart';
@@ -20,7 +20,7 @@ import 'package:mad_project_kk_ra/page11.dart';
 
 
 void main() {
-  //runApp(const MyApp()); //page1
+  runApp(const MyApp()); //page1
   //runApp(const Page2()); //page2
   //runApp(const Page3()); //page3
   //runApp(const Page4()); //page4
@@ -30,7 +30,7 @@ void main() {
   //runApp(const Page8()); //page8
   //runApp(const Page9()); //page9
   //runApp(const Page10()); //page10
-  runApp(const Page11()); //page11
+  //runApp(const Page11()); //page11
   //runApp(const Page12()); //page12
   //runApp(const Page13()); //page13
   //runApp(const Page14()); //page14
@@ -194,7 +194,12 @@ class _MyHomePageState extends State<MyHomePage> {
                             Padding(
                               padding: const EdgeInsets.all(8.0),
                               child: OutlinedButton(
-                                onPressed: () {},
+                                onPressed: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(builder: (context) => Page3()),
+                                  );
+                                },
                                 style: OutlinedButton.styleFrom(
                                   minimumSize: Size(100.0, 50.0),
                                   backgroundColor: Color(0xffBDE986),
@@ -210,7 +215,11 @@ class _MyHomePageState extends State<MyHomePage> {
                               ),
                             ),
                             TextButton(
-                              onPressed: () {},
+                              onPressed: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(builder: (context) => Page2()),
+                                );                              },
                               child: Text(
                                 '(Create New Account)',
                                 style: TextStyle(fontSize: 18, color: Color(0xFF450B00), fontWeight: FontWeight.bold),
