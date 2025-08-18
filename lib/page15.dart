@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:mad_project_kk_ra/page3.dart';
-
 
 class Page15 extends StatelessWidget {
   const Page15({super.key});
@@ -38,23 +36,15 @@ class _MyHomePageState extends State<MyHomePage> {
           flexibleSpace: Stack(
             children: [
               Center(
-                child: InkWell(
-                  onTap: (){
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder:(context)=>Page3()),
-                    );
-                  } ,
-                  child: Padding(
-                    padding: const EdgeInsets.only(top: 25),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(50),
-                      child: Image.asset(
-                        "assets/images/Picture2.jpg",
-                        width: 100,
-                        height: 100,
-                        fit: BoxFit.cover,
-                      ),
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 25),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(50),
+                    child: Image.asset(
+                      "assets/images/Picture2.jpg",
+                      width: 100,
+                      height: 100,
+                      fit: BoxFit.cover,
                     ),
                   ),
                 ),
