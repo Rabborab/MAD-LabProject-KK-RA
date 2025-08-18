@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:mad_project_kk_ra/page3.dart';
-
+import 'package:mad_project_kk_ra/main.dart';
 
 class Page2 extends StatelessWidget {
   const Page2({super.key});
@@ -60,7 +60,12 @@ class _MyHomePageState extends State<MyHomePage> {
                 top: 50,
                 left: 26,
                 child: IconButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => MyApp()),
+                    );
+                  },
                   icon: Icon(
                     Icons.arrow_back_ios_new,
                     color: Colors.white,
