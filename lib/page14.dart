@@ -6,7 +6,6 @@ import 'package:mad_project_kk_ra/page18.dart';
 
 import 'package:mad_project_kk_ra/page3.dart';
 
-
 class Page14 extends StatelessWidget {
   const Page14({super.key});
 
