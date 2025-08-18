@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:mad_project_kk_ra/page4.dart';
 
 class Page5 extends StatelessWidget {
   const Page5({super.key});
@@ -281,7 +282,12 @@ class _MyHomePageState extends State<MyHomePage> {
                             Padding(
                               padding: const EdgeInsets.all(14.0),
                               child: OutlinedButton(
-                                onPressed: () {},
+                                onPressed: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(builder: (context) => Page4()),
+                                  );
+                                },
                                 style: OutlinedButton.styleFrom(
                                   minimumSize: Size(100.0, 50.0),
                                   backgroundColor: Color(0xffBDE986),
