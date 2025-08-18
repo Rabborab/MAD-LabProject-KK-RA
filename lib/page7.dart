@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mad_project_kk_ra/page4.dart';
 
 class Page7 extends StatelessWidget {
   const Page7({super.key});
@@ -60,7 +61,8 @@ class _MyHomePageState extends State<MyHomePage> {
                 top: 46,
                 left: 26,
                 child: IconButton(
-                  onPressed: () {},
+                  onPressed: () {
+                  },
                   icon: Icon(
                     Icons.menu,
                     color: Color(0xFFEBF8FF),
@@ -95,7 +97,12 @@ class _MyHomePageState extends State<MyHomePage> {
                       bottom: 20,
                     ),
                     child: TextButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => Page4()),
+                        );
+                      },
                       child: Text(
                         'My Trips',
                         style: TextStyle(fontSize: 34, fontWeight: FontWeight.bold, color: Color(0xffffffff)),
@@ -180,7 +187,12 @@ class _MyHomePageState extends State<MyHomePage> {
                               Padding(
                                 padding: const EdgeInsets.only(top: 40.0, bottom: 20),
                                 child: OutlinedButton(
-                                  onPressed: () {},
+                                  onPressed: () {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(builder: (context) => Page4()),
+                                    );
+                                  },
                                   style: OutlinedButton.styleFrom(
                                     minimumSize: Size(100.0, 50.0),
                                     backgroundColor: Color(0xffBDE986),

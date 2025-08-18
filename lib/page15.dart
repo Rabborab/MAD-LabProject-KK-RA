@@ -367,7 +367,7 @@ class _MyHomePageState extends State<MyHomePage> {
                                                 height: 300,
                                                 width: 200,
 
-                                                child: SingleChildScrollView(
+                                                child: SingleChildScrollView(// Try adding the bookmark that hangs off the edge.
                                                   child: Padding(
                                                     padding: const EdgeInsets.all(20.0),
                                                     child: Column(
