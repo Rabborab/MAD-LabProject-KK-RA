@@ -4,6 +4,8 @@ import 'package:mad_project_kk_ra/page16.dart';
 import 'package:mad_project_kk_ra/page17.dart';
 import 'package:mad_project_kk_ra/page18.dart';
 
+import 'package:mad_project_kk_ra/page3.dart';
+
 
 class Page14 extends StatelessWidget {
   const Page14({super.key});
@@ -133,12 +135,7 @@ class _MyHomePageState extends State<MyHomePage> {
                                     width: 260,
                                     height: 190,
                                     child: ElevatedButton(
-                                      onPressed: () {
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(builder: (context) => Page15()),
-                                        );
-                                      },
+                                      onPressed: () {},
                                       style: ButtonStyle(
                                         shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                                           RoundedRectangleBorder(
@@ -192,12 +189,7 @@ class _MyHomePageState extends State<MyHomePage> {
                                     width: 260,
                                     height: 190,
                                     child: ElevatedButton(
-                                      onPressed: () {
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(builder: (context) => Page16()),
-                                        );
-                                      },
+                                      onPressed: () {},
                                       style: ButtonStyle(
                                         shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                                           RoundedRectangleBorder(
@@ -251,10 +243,7 @@ class _MyHomePageState extends State<MyHomePage> {
                                     width: 260,
                                     height: 190,
                                     child: ElevatedButton(
-                                      onPressed: () {Navigator.push(
-                                        context,
-                                        MaterialPageRoute(builder: (context) => Page17()),
-                                      );},
+                                      onPressed: () {},
                                       style: ButtonStyle(
                                         shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                                           RoundedRectangleBorder(
@@ -308,10 +297,7 @@ class _MyHomePageState extends State<MyHomePage> {
                                     width: 260,
                                     height: 190,
                                     child: ElevatedButton(
-                                      onPressed: () {Navigator.push(
-                                        context,
-                                        MaterialPageRoute(builder: (context) => Page18()),
-                                      );},
+                                      onPressed: () {},
                                       style: ButtonStyle(
                                         shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                                           RoundedRectangleBorder(

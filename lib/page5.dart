@@ -282,12 +282,7 @@ class _MyHomePageState extends State<MyHomePage> {
                             Padding(
                               padding: const EdgeInsets.all(14.0),
                               child: OutlinedButton(
-                                onPressed: () {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(builder: (context) => Page4()),
-                                  );
-                                },
+                                onPressed: () {},
                                 style: OutlinedButton.styleFrom(
                                   minimumSize: Size(100.0, 50.0),
                                   backgroundColor: Color(0xffBDE986),
