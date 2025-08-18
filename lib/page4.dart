@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mad_project_kk_ra/page3.dart';
 
 class Page4 extends StatelessWidget {
   const Page4({super.key});
@@ -35,23 +36,28 @@ class _MyHomePageState extends State<MyHomePage> {
           automaticallyImplyLeading: false, // Disable default back button
           flexibleSpace: Stack(
             children: [
-              // Centered Image
               Center(
-                child: Padding(
-                  padding: const EdgeInsets.only(top: 25),
-                  // vertically center the image
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(50),
-                    child: Image.asset(
-                      "assets/images/Picture2.jpg",
-                      width: 100,
-                      height: 100,
-                      fit: BoxFit.cover,
+                child: InkWell(
+                  onTap: (){
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder:(context)=>Page3()),
+                    );
+                  } ,
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 25),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(50),
+                      child: Image.asset(
+                        "assets/images/Picture2.jpg",
+                        width: 100,
+                        height: 100,
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ),
                 ),
               ),
-              // Back button on the left
               Positioned(
                 top: 46,
                 left: 26,
