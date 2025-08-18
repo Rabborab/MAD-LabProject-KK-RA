@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:mad_project_kk_ra/page3.dart';
+import 'package:mad_project_kk_ra/page4.dart';
+
 
 class Page6 extends StatelessWidget {
   const Page6({super.key});
@@ -62,16 +65,24 @@ class _MyHomePageState extends State<MyHomePage> {
           automaticallyImplyLeading: false,
           flexibleSpace: Stack(
             children: [
-              Center(
-                child: Padding(
-                  padding: const EdgeInsets.only(top: 25),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(50),
-                    child: Image.asset(
-                      "assets/images/Picture2.jpg",
-                      width: 100,
-                      height: 100,
-                      fit: BoxFit.cover,
+              InkWell(
+                onTap:(){
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => Page3()),
+                  );
+                } ,
+                child: Center(
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 25),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(50),
+                      child: Image.asset(
+                        "assets/images/Picture2.jpg",
+                        width: 100,
+                        height: 100,
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ),
                 ),
@@ -115,7 +126,12 @@ class _MyHomePageState extends State<MyHomePage> {
                       bottom: 20,
                     ),
                     child: TextButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => Page4()),
+                        );
+                      },
                       child: Text(
                         'My Trips',
                         style: TextStyle(fontSize: 34, fontWeight: FontWeight.bold, color: Color(0xffffffff)),
