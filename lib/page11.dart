@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mad_project_kk_ra/page3.dart';
+import 'package:mad_project_kk_ra/page4.dart';
 
 class Page11 extends StatelessWidget {
   const Page11({super.key});
@@ -39,7 +41,7 @@ class _MyHomePageState extends State<MyHomePage> {
   final TextEditingController titleController = TextEditingController();
   final TextEditingController descController = TextEditingController();
 
-  // Helper to safely add new item to the itinerary list
+  // add new item to the itinerary list
   void _addToList() {
     final title = titleController.text.trim();
     final desc = descController.text.trim();
@@ -59,7 +61,7 @@ class _MyHomePageState extends State<MyHomePage> {
       showItineraryList = true;
       showTripCalendar = false;
 
-      // Optionally clear inputs
+      // clear inputs
       titleController.clear();
       descController.clear();
     });
@@ -76,16 +78,24 @@ class _MyHomePageState extends State<MyHomePage> {
           automaticallyImplyLeading: false,
           flexibleSpace: Stack(
             children: [
-              Center(
-                child: Padding(
-                  padding: const EdgeInsets.only(top: 25),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(50),
-                    child: Image.asset(
-                      "assets/images/Picture2.jpg",
-                      width: 100,
-                      height: 100,
-                      fit: BoxFit.cover,
+              InkWell(
+                onTap:(){
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => Page3()),
+                  );
+                } ,
+                child: Center(
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 25),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(50),
+                      child: Image.asset(
+                        "assets/images/Picture2.jpg",
+                        width: 100,
+                        height: 100,
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ),
                 ),
@@ -129,7 +139,12 @@ class _MyHomePageState extends State<MyHomePage> {
                       bottom: 20,
                     ),
                     child: TextButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => Page4()),
+                        );
+                      },
                       child: const Text(
                         'My Trips',
                         style: TextStyle(fontSize: 34, fontWeight: FontWeight.bold, color: Color(0xffffffff)),

@@ -25,7 +25,7 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  TextEditingController _passwordController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
   bool _obscureText = true;
 
   @override
@@ -42,15 +42,23 @@ class _MyHomePageState extends State<MyHomePage> {
             children: [
               // Centered Image
               Center(
-                child: Padding(
-                  padding: const EdgeInsets.only(top: 25), // vertically center the image
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(50),
-                    child: Image.asset(
-                      "assets/images/Picture2.jpg",
-                      width: 100,
-                      height: 100,
-                      fit: BoxFit.cover,
+                child: InkWell(
+                  onTap:(){
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => MyApp()),
+                    );
+                  } ,
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 25), // vertically center the image
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(50),
+                      child: Image.asset(
+                        "assets/images/Picture2.jpg",
+                        width: 100,
+                        height: 100,
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ),
                 ),

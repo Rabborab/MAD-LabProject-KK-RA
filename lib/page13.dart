@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mad_project_kk_ra/page3.dart';
+
 
 class Page13 extends StatelessWidget {
   const Page13({super.key});
@@ -33,16 +35,24 @@ class _MyHomePageState extends State<MyHomePage> {
           automaticallyImplyLeading: false,
           flexibleSpace: Stack(
             children: [
-              Center(
-                child: Padding(
-                  padding: const EdgeInsets.only(top: 25),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(50),
-                    child: Image.asset(
-                      "assets/images/Picture2.jpg",
-                      width: 100,
-                      height: 100,
-                      fit: BoxFit.cover,
+              InkWell(
+                onTap:(){
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => Page3()),
+                  );
+                } ,
+                child: Center(
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 25),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(50),
+                      child: Image.asset(
+                        "assets/images/Picture2.jpg",
+                        width: 100,
+                        height: 100,
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ),
                 ),
@@ -85,12 +95,9 @@ class _MyHomePageState extends State<MyHomePage> {
                       top: 36.0,
                       bottom: 20,
                     ),
-                    child: TextButton(
-                      onPressed: () {},
-                      child: Text(
-                        'Explore Destination',
-                        style: TextStyle(fontSize: 34, fontWeight: FontWeight.bold, color: Color(0xffffffff)),
-                      ),
+                    child: Text(
+                      'Explore Destination',
+                      style: TextStyle(fontSize: 34, fontWeight: FontWeight.bold, color: Color(0xffffffff)),
                     ),
                   ),
                   Padding(
@@ -143,7 +150,7 @@ class _MyHomePageState extends State<MyHomePage> {
                                         color: Color(0xff0E2B16)
                                     ),
                                   ),
-                                                               ),
+                                 ),
                                ),
 
                             SizedBox(
