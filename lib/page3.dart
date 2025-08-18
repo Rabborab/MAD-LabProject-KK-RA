@@ -6,7 +6,6 @@ import 'package:mad_project_kk_ra/page14.dart';
 import 'package:mad_project_kk_ra/page19.dart';
 
 
-
 class Page3 extends StatelessWidget {
   const Page3({super.key});
 
@@ -167,7 +166,12 @@ class _MyHomePageState extends State<MyHomePage> {
                                   width: 165,
                                   height: 60,
                                   child: OutlinedButton(
-                                    onPressed: () {},
+                                    onPressed: () {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(builder: (context) => Page4()),
+                                      );
+                                    },
                                     style: OutlinedButton.styleFrom(
                                       backgroundColor: Color(0xFF4C37B8),
                                       minimumSize: Size(160, 50),
@@ -187,7 +191,12 @@ class _MyHomePageState extends State<MyHomePage> {
                                   width: 165,
                                   height: 60,
                                   child: OutlinedButton(
-                                    onPressed: () {},
+                                    onPressed: () {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(builder: (context) => Page13()),
+                                      );
+                                    },
                                     style: OutlinedButton.styleFrom(
                                       backgroundColor: Color(0xFF4C37B8),
                                       minimumSize: Size(160, 50),
@@ -207,7 +216,12 @@ class _MyHomePageState extends State<MyHomePage> {
                                   width: 165,
                                   height: 60,
                                   child: OutlinedButton(
-                                    onPressed: () {},
+                                    onPressed: () {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(builder: (context) => Page14()),
+                                      );
+                                    },
                                     style: OutlinedButton.styleFrom(
                                       backgroundColor: Color(0xFF4C37B8),
                                       minimumSize: Size(160, 50),
@@ -227,7 +241,12 @@ class _MyHomePageState extends State<MyHomePage> {
                                   width: 165,
                                   height: 60,
                                   child: OutlinedButton(
-                                    onPressed: () {},
+                                    onPressed: () {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(builder: (context) => Page19()),
+                                      );
+                                    },
                                     style: OutlinedButton.styleFrom(
                                       backgroundColor: Color(0xFF4C37B8),
                                       minimumSize: Size(160, 50),
